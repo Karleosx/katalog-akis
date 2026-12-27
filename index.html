@@ -1,73 +1,289 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Katalog Akış</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel-2: #1f2430;
+      --text: #eef1f6;
+      --muted: #9aa4b2;
+      --accent: #4f8cff;
+      --border: #2a3040;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .top-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 1.05rem; margin: 0; }
+    .meta { font-size: 0.8rem; color: var(--muted); }
+    .search-wrap { display: flex; gap: 8px; }
+    input[type="search"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 10px;
+      scrollbar-width: none;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--panel-2);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 18px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .source-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+  </style>
 </head>
-<body style="margin:0;padding:20px;font-family:system-ui,sans-serif;background:#0d1015;color:#e5e7eb;">
-  <main style="max-width:760px;margin:0 auto;">
-    <h1 style="margin:0 0 6px;">Katalog Akış</h1>
-    <p style="margin:0 0 18px;color:#9aa4b2;font-size:14px;">Filistin, Ortadoğu ve Türkiye odaklı otomatik akış</p>
-    <article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ The state is not individuals, and the homeland does not belong to a political faction — our objection is to...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ The state is not individuals, and the homeland does not belong to a political faction — our objection is to the authorities’ decisions, not to our people #Lebanon #TheStateAndTheAuthorities #NationalPartnership #TheField</p><a href='https://t.me/me_observer_TG/1153502' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ Saudi Arabia: Yemen s Armed Forces say they carried out operations deep inside the kingdom Yemen s Armed Fo...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ Saudi Arabia: Yemen s Armed Forces say they carried out operations deep inside the kingdom Yemen s Armed Forces announced in a statement at 10:10 p.m. that they carried out a number of qualitative military operations deep inside Saudi Ar</p><a href='https://t.me/me_observer_TG/1153503' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ Trump questions on Truth Social Iran s claim that its nuclear activity has grown stronger</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ Trump questions on Truth Social Iran s claim that its nuclear activity has grown stronger</p><a href='https://t.me/me_observer_TG/1153504' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ 🚫 Ansar Allah Political Bureau: We extend our deepest condolences to Hamas and the Palestinian people on th...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ 🚫 Ansar Allah Political Bureau: We extend our deepest condolences to Hamas and the Palestinian people on the martyrdom of the leader and freed prisoner Shakib Baher al-Uyawi, Abu Baher. Ansar Allah Political Bureau: We condemn in the str</p><a href='https://t.me/me_observer_TG/1153505' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>The state is not individuals, and the homeland does not belong to a political faction — our objection is to th...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>The state is not individuals, and the homeland does not belong to a political faction — our objection is to the authorities’ decisions, not to our people #Lebanon #TheStateAndTheAuthorities #NationalPartnership #TheField</p><a href='https://t.me/me_observer_TG/1153506' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ US: Vance and Bessent reportedly met Emirati and Qatari officials on Iran talks A message was reportedly dr...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ US: Vance and Bessent reportedly met Emirati and Qatari officials on Iran talks A message was reportedly drafted after two White House meetings by Vance and Bessent on the 3rd of this month. The first meeting with the Emirati and Qatari </p><a href='https://t.me/me_observer_TG/1153507' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ 🇮🇷 Iraqchi Presents Cabinet with Report on Latest Developments in Iraq 🔹 Iranian Foreign Minister Seyyed Ab...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ 🇮🇷 Iraqchi Presents Cabinet with Report on Latest Developments in Iraq 🔹 Iranian Foreign Minister Seyyed Abbas Araghchi presented the cabinet members with a report on the latest developments, events, and political situation in Iraq durin</p><a href='https://t.me/me_observer_TG/1153509' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ A closed truck loaded with mobile-phone accessories has entered the Gaza Strip..</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ A closed truck loaded with mobile-phone accessories has entered the Gaza Strip..</p><a href='https://t.me/me_observer_TG/1153510' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ 🔻 🔹 Zionist enemy media (Israel Hayom): An internal investigation published by The New York Times revealed ...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ 🔻 🔹 Zionist enemy media (Israel Hayom): An internal investigation published by The New York Times revealed that the U.S. Air Force entered the war with Iran without adequate preparation, highlighting major failures in the management of U</p><a href='https://t.me/me_observer_TG/1153511' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ 🇾🇪 Yemen Taiz Network for Rights and Freedoms: - We strongly condemn the massacre at the Sharab junction ma...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ 🇾🇪 Yemen Taiz Network for Rights and Freedoms: - We strongly condemn the massacre at the Sharab junction market in Taiz, which left 18 people dead and 21 injured, including children, according to a preliminary toll. - We affirm that targ</p><a href='https://t.me/me_observer_TG/1153512' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🚫 Trump: Iran says that its nuclear activities have become stronger than they were previously. What is the tru...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🚫 Trump: Iran says that its nuclear activities have become stronger than they were previously. What is the truth of the matter?</p><a href='https://t.me/me_observer_TG/1153514' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Farewell to Palestinian child Lana Al-Najjar, who was killed by Israeli gunfire on her way home from school ea...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Farewell to Palestinian child Lana Al-Najjar, who was killed by Israeli gunfire on her way home from school east of Deir Al-Balah, in the central Gaza Strip.</p><a href='https://t.me/QudsNen/249681' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Israeli occupation forces killed 103 Palestinians and injured 341 in Gaza during the first 16 days of Gadi Eis...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Israeli occupation forces killed 103 Palestinians and injured 341 in Gaza during the first 16 days of Gadi Eisenkot s government, a 61% rise in the daily number killed, the Gaza Centre for Human Rights reports. It warns against reversing sa</p><a href='https://t.me/QudsNen/249685' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Activists held a candlelight vigil on Dam Square in Amsterdam in solidarity with Gaza and Lebanon, calling for...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Activists held a candlelight vigil on Dam Square in Amsterdam in solidarity with Gaza and Lebanon, calling for a ceasefire and an end to arms deliveries and military support for Israel.</p><a href='https://t.me/QudsNen/249686' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Activists gathered at Sarajevo’s Eternal Flame on December 26, lighting candles and reading the names of child...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Activists gathered at Sarajevo’s Eternal Flame on December 26, lighting candles and reading the names of children killed in Gaza. As part of the international “Christmas Call for Justice in Palestine” campaign, participants expressed solida</p><a href='https://t.me/QudsNen/249690' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Activists march through Beşiktaş in Istanbul calling for an end to support for the genocidal state of Israel a...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Activists march through Beşiktaş in Istanbul calling for an end to support for the genocidal state of Israel and solidarity with the Palestinian people.</p><a href='https://t.me/QudsNen/249691' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>A Palestinian girl was killed after being shot by an Israeli sniper in the Qastal Towers area, east of Deir al...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>A Palestinian girl was killed after being shot by an Israeli sniper in the Qastal Towers area, east of Deir al-Balah, in central Gaza. Since dawn today, five Palestinians were killed by Israeli occupation forces across the Strip, including </p><a href='https://t.me/QudsNen/249693' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Activists hold a standing protest in Kobe, Japan, against Israel s ongoing genocide in Palestine, sharing upda...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Activists hold a standing protest in Kobe, Japan, against Israel s ongoing genocide in Palestine, sharing updates on recent killings, continued airstrikes, aid restrictions, and the deaths of infants from the cold.</p><a href='https://t.me/QudsNen/249694' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Turkey placed Hamas chief Khalil al-Hayya under heavy security and cut off his electronic communications in th...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Turkey placed Hamas chief Khalil al-Hayya under heavy security and cut off his electronic communications in the final weeks of Netanyahu s premiership, fearing an Israeli assassination, a Palestinian official said. Hayya was moved to a heav</p><a href='https://t.me/QudsNen/249698' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Palestinian-British surgeon Dr Ghassan Abu-Sittah calls for escalated popular and legal action against attempt...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Palestinian-British surgeon Dr Ghassan Abu-Sittah calls for escalated popular and legal action against attempts by the UK’s General Medical Council and other institutions to revoke his medical licence and silence his advocacy for Palestine,</p><a href='https://t.me/QudsNen/249699' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>An Israeli Air Force reservist with the rank of major used inside information on Israel s war on Iran to make ...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>An Israeli Air Force reservist with the rank of major used inside information on Israel s war on Iran to make &#036;52,000 betting on the strikes. The officer exploited his military position to profit from the timing of attacks, in a case t</p><a href='https://t.me/QudsNen/249702' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/QudsNen</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Israeli occupation forces abduct a Palestinian at the Rafah crossing on his way back into Gaza.</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Israeli occupation forces abduct a Palestinian at the Rafah crossing on his way back into Gaza.</p><a href='https://t.me/QudsNen/249704' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Lebanon: Protesters block Beshara al-Khoury Road in Beirut, reports of gunfire nearby</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Lebanon: Protesters block Beshara al-Khoury Road in Beirut, reports of gunfire nearby</p><a href='https://t.me/me_observer_TG/1153477' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ The New York Times has reported that in the early days of the war, Iran disabled the U.S. military’s secure...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ The New York Times has reported that in the early days of the war, Iran disabled the U.S. military’s secure email and telephone communication systems, forcing American military personnel to use commercial messaging applications such as S</p><a href='https://t.me/me_observer_TG/1153479' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Lebanon: Protesters block Beshara al-Khoury Road in Beirut over government decisions against resistance</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Lebanon: Protesters block Beshara al-Khoury Road in Beirut over government decisions against resistance</p><a href='https://t.me/me_observer_TG/1153480' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ Lebanon: Al Mayadeen correspondent: Protesters have closed the Jalala road in both directions in the Bekaa ...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ Lebanon: Al Mayadeen correspondent: Protesters have closed the Jalala road in both directions in the Bekaa region of eastern Lebanon</p><a href='https://t.me/me_observer_TG/1153481' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ Lebanon: Protesters block roads in Beirut, rejecting government decisions against the resistance Roads bloc...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ Lebanon: Protesters block roads in Beirut, rejecting government decisions against the resistance Roads blocked include Salim Salam, Bashara al-Khoury and Ring Bridge, where the number of protesters is increasing. Reports say the revoluti</p><a href='https://t.me/me_observer_TG/1153482' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Yemen: Armed forces reportedly secure large parts of Jabal Sabir in Taiz from Saudi-affiliated militias</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Yemen: Armed forces reportedly secure large parts of Jabal Sabir in Taiz from Saudi-affiliated militias</p><a href='https://t.me/me_observer_TG/1153483' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/me_observer_TG</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>⚡️ 🚫 Axios: U.S. Vice President J.D. Vance and Treasury Secretary Scott Bessent sent a message to Iran at the ...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>⚡️ 🚫 Axios: U.S. Vice President J.D. Vance and Treasury Secretary Scott Bessent sent a message to Iran at the beginning of this month proposing direct talks within days to avoid escalation. The U.S. message to Iran represents a last-ditch a</p><a href='https://t.me/me_observer_TG/1153488' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🔻 Four violating tankers hit mines in the Strait of Hormuz 🔻 The Iranian Army announced that this morning, 2 v...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🔻 Four violating tankers hit mines in the Strait of Hormuz 🔻 The Iranian Army announced that this morning, 2 violating tankers, after disregarding warnings and entering the prohibited zone east of the Strait of Hormuz, hit naval mines and c</p><a href='https://t.me/iswnews_en/23746' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇹🇷 Cruise missile fired from Türkiye s Akinci drone ➡️ Türkiye s Baykar company announced the first test firin...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇹🇷 Cruise missile fired from Türkiye s Akinci drone ➡️ Türkiye s Baykar company announced the first test firing of the ŞAHİN-SOM-B1 cruise missile from the Bayraktar AKINCI combat drone. ➡️ Due to its dimensions, payload capacity, and high </p><a href='https://t.me/iswnews_en/23747' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇵🇸 / 🇮🇱 🤔 Gaza Human Rights Center: Average daily Palestinian martyrs has increased by 61 percent 🔹 The Gaza H...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇵🇸 / 🇮🇱 🤔 Gaza Human Rights Center: Average daily Palestinian martyrs has increased by 61 percent 🔹 The Gaza Human Rights Center, in a published statistic, announced that the average daily number of Palestinian martyrs since the start of Ga</p><a href='https://t.me/iswnews_en/23748' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇱🇧 🔰 Statement by Hezbollah s Media Relations 🔺 Hezbollah s Media Relations denies the material published in t...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇱🇧 🔰 Statement by Hezbollah s Media Relations 🔺 Hezbollah s Media Relations denies the material published in the media, attributed to a responsible source in Hezbollah, regarding the possibility of a response to the escalation of Israeli ag</p><a href='https://t.me/iswnews_en/23749' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇵🇸 / 🇮🇱 Hamas announces the martyrdom of Shakib Baher al-Awawdeh, a member of the movement s leadership office...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇵🇸 / 🇮🇱 Hamas announces the martyrdom of Shakib Baher al-Awawdeh, a member of the movement s leadership office in the West Bank 📝 The Islamic Resistance Movement Hamas, in a published statement, announced the martyrdom of Shakib Baher al-Aw</p><a href='https://t.me/iswnews_en/23750' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇸🇩 / 🇮🇱 🤔 New statistics from Gaza s Ministry of Health; 11 more martyred and 18 wounded 🤔 Gaza s Ministry of ...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇸🇩 / 🇮🇱 🤔 New statistics from Gaza s Ministry of Health; 11 more martyred and 18 wounded 🤔 Gaza s Ministry of Health in its latest report announced that during the past 24 hours, hospitals in the area received the bodies of 11 martyrs; of t</p><a href='https://t.me/iswnews_en/23752' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇱🇧 / 🇮🇱 Avigdor Lieberman, the Zionist regime s war minister, in remarks about developments in Lebanon said: 🔺...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇱🇧 / 🇮🇱 Avigdor Lieberman, the Zionist regime s war minister, in remarks about developments in Lebanon said: 🔺 Joseph Aoun, Lebanon s president, is the first serious partner, and Israel should continue the diplomatic path with him. 🔺 Israel</p><a href='https://t.me/iswnews_en/23753' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇮🇱 🇸🇾 Israeli artillery attack knocks out water facilities serving 15,000 people in southern Syria 🔺 Artillery...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇮🇱 🇸🇾 Israeli artillery attack knocks out water facilities serving 15,000 people in southern Syria 🔺 Artillery attacks by the Zionist regime s army on civilian infrastructure in Syria s Quneitra province targeted a water pumping station and</p><a href='https://t.me/iswnews_en/23755' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇾🇪 Hamdi Shukri killed by Yemeni army fighters&#33; 🔻 Major General Hamdi Shukri, commander of the Fourth Mili...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇾🇪 Hamdi Shukri killed by Yemeni army fighters&#33; 🔻 Major General Hamdi Shukri, commander of the Fourth Military Region of the resigned government forces, was killed as a result of an anti-armor missile attack by Yemeni army fighters on t</p><a href='https://t.me/iswnews_en/23757' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/iswnews_en</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇵🇸 / 🇮🇱 🤔 An informed Palestinian official announced that Turkish authorities, after detecting confidential me...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇵🇸 / 🇮🇱 🤔 An informed Palestinian official announced that Turkish authorities, after detecting confidential messages about the Zionist regime s plan to assassinate Hamas leaders on Turkish soil, have increased security measures to protect K</p><a href='https://t.me/iswnews_en/23759' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/gundemedairhs</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Lübnan ın başkenti Beyrut ta Hizbullah destekçisi protestocuların Russia Today muhabirine su ve bisküvi verdiğ...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Lübnan ın başkenti Beyrut ta Hizbullah destekçisi protestocuların Russia Today muhabirine su ve bisküvi verdiği anlar gündem oldu.</p><a href='https://t.me/gundemedairhs/256748' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/gundemedairhs</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>🇹🇷 Türkiye’ye en çok hangi ülkelerden turist geldi? 🌍 Kasım 2026’da Türkiye, 2,7 milyon yabancı ziyaretçi ağır...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>🇹🇷 Türkiye’ye en çok hangi ülkelerden turist geldi? 🌍 Kasım 2026’da Türkiye, 2,7 milyon yabancı ziyaretçi ağırladı. İran ilk sırada yer alırken onu Almanya ve Rusya takip etti. 📍 Yabancı ziyaretçilerin %54,4’ü Türkiye’ye İstanbul’dan giriş </p><a href='https://t.me/gundemedairhs/256750' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/gundemedairhs</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>METEOROLOJİDEN 5 İL İÇİN SARI KODLU UYARI Türkiye nin büyük bölümünde yağışlı hava etkili olurken kuzeybatı ke...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>METEOROLOJİDEN 5 İL İÇİN SARI KODLU UYARI Türkiye nin büyük bölümünde yağışlı hava etkili olurken kuzeybatı kesimlerde sıcaklıklar 4 ila 6 derece düşecek. Kuzey Ege ve Akdeniz de rüzgârın hızı saatte 75 kilometreye ulaşabilecek. Sel, su bas</p><a href='https://t.me/gundemedairhs/256753' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/gundemedairhs</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>GALATASARAY-FENERBAHÇE FİNALİNDE GERGİNLİK Halkbank Kadınlar Türkiye Kupası finalinde küfürlü tezahüratlar ve ...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>GALATASARAY-FENERBAHÇE FİNALİNDE GERGİNLİK Halkbank Kadınlar Türkiye Kupası finalinde küfürlü tezahüratlar ve sahaya yabancı maddeler atılması nedeniyle karşılaşmaya ara verildi. Fenerbahçe Başkanı Aziz Yıldırım, tribünlere giderek taraftar</p><a href='https://t.me/gundemedairhs/256755' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/gundemedairhs</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>İran Dışişleri Bakanlığı: Irak ta son günlerde artan siyasi ve güvenlik geriliminden endişe duyuyoruz. Tüm tar...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>İran Dışişleri Bakanlığı: Irak ta son günlerde artan siyasi ve güvenlik geriliminden endişe duyuyoruz. Tüm taraflara anlaşmazlıkları diyalog yoluyla çözme ve ülkenin ulusal birliğini koruma çağrısında bulunuyoruz.</p><a href='https://t.me/gundemedairhs/256758' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/gundemedairhs</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>GALATASARAY-FENERBAHÇE FİNALİ ERTELENDİ Halkbank Kadınlar Türkiye Kupası finali, tribünlerde yaşanan olaylar n...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>GALATASARAY-FENERBAHÇE FİNALİ ERTELENDİ Halkbank Kadınlar Türkiye Kupası finali, tribünlerde yaşanan olaylar nedeniyle ertelendi. İki kez durdurulan karşılaşmada sahaya atılan meşaleler parkeye zarar verdi. Kulüp yöneticileri arasında tartı</p><a href='https://t.me/gundemedairhs/256759' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>TG/gundemedairhs</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Sudan Güvenlik ve Savunma Konseyi, 25 Aralık ta Etiyopya topraklarından ülkeye saldırı düzenlendiğini belirter...</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Sudan Güvenlik ve Savunma Konseyi, 25 Aralık ta Etiyopya topraklarından ülkeye saldırı düzenlendiğini belirterek Etiyopya yı saldırgan devlet ilan etti. 🔗 OKUMAK İÇİN TIKLAYIN</p><a href='https://t.me/gundemedairhs/256762' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>BBC Turkce</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Esad'ın devrilmesinden iki yıl sonra Suriye'nin birleşmiş bir ordusu var mı?</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>2024 yılının Aralık ayında, Suriye ordusunun silahlı muhalefet güçleri karşısında hızla çöküşünün ardından Beşar Esad rejiminin devrilmesi, Suriye meselesini takip eden pek çok kişiyi şaşırttı. Özellikle iç savaş yıllarında uğradığı kayıpla</p><a href='https://www.bbc.com/turkce/articles/c61kkmv38yr9o?at_medium=RSS&at_campaign=rss' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>BBC Turkce</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Filistinli yetkili BBC'ye konuştu: İsrail'in suikast girişimi endişesiyle Türkiye Hamas liderini koruma altına aldı</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Yetkili, Türkiye'nin Hamas lideri Halil el-Hayya'ya İsrail'in suikast planına işaret eden gizli mesajları takip ettiklerini söylediğini iddia ediyor.</p><a href='https://www.bbc.com/turkce/articles/c6j991npv203o?at_medium=RSS&at_campaign=rss' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>BBC Turkce</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Abone olmak için tıklayın</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>BBC Türkçe'nin Türkiye ve dünyadaki gelişmelerle ilgili haberleri artık telefonunuzda</p><a href='https://www.whatsapp.com/channel/0029Vb5eTSkHFxP3rcjNq41i?at_medium=RSS&at_campaign=rss' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>Hurriyet</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Ankara'da uyuşturucu operasyonlarında 31 şüpheli tutuklandı</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Ankara'da uyuşturucu ticaretinin önlenmesine yönelik son bir haftada düzenlenen operasyonlarda yakalanan 77 zanlıdan 31'i tutuklandı.</p><a href='https://www.hurriyet.com.tr/gundem/ankarada-uyusturucu-operasyonlarinda-31-supheli-tutuklandi-43428966' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>Hurriyet</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Bakan Yumaklı duyurdu: Türkşeker'e 259 sürekli işçi alınacak</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Türkiye Şeker Fabrikaları AŞ (Türkşeker), bünyesindeki şeker ve makine fabrikalarında istihdam edilmek üzere 259 sürekli işçi alımı yapacak.</p><a href='https://www.hurriyet.com.tr/gundem/bakan-yumakli-duyurdu-turksekere-259-surekli-isci-alinacak-43428947' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>Hurriyet</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Esnaf mobil bankacılık bilmeyince... "IBAN'a attım" deyip poşetlerle kaçtı</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Gaziosmanpaşa'da yüzünü montunun şapkasıyla gizleyen şüpheli, ödeme yaptığını öne sürdüğü market sahibinin komşusundan yardım istemesini fırsat bilerek uzaklaştı. Yaşananlar güvenlik kamerasına yansıdı.</p><a href='https://www.hurriyet.com.tr/gundem/esnaf-mobil-bankacilik-bilmeyince-ibana-attim-deyip-posetlerle-kacti-43428769' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>Tevhid Haber</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Rızai: ABD, İran ve Irak arasında anlaşmazlık çıkarmak için komplolar kuruyor</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Rızai: ABD, İran ve Irak arasında anlaşmazlık çıkarmak için komplolar kuruyor</p><a href='https://www.tevhidhaber.com/rizai-abd-iran-ve-irak-arasinda-anlasmazlik-cikarmak-icin-komplolar-kuruyor-172636h.htm' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>Tevhid Haber</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>İşgalci İsrail Suriye’nin Güneyini Topçu Ateşine Tuttu</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>İşgalci İsrail Suriye’nin Güneyini Topçu Ateşine Tuttu</p><a href='https://www.tevhidhaber.com/isgalci-israil-suriyenin-guneyini-topcu-atesine-tuttu-172634h.htm' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>Tevhid Haber</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Gazze’de Garantörlü Soykırım! Ateşkesten Bu Yana 1.833 Şehit</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Gazze’de Garantörlü Soykırım! Ateşkesten Bu Yana 1.833 Şehit</p><a href='https://www.tevhidhaber.com/gazzede-garantorlu-soykirim-ateskesten-bu-yana-1-833-sehit-172631h.htm' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>Tevhid Haber</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Suudi Arabistan Yemen’de Fabrikaları ve Elektrik Santralini Hedef Aldı</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Suudi Arabistan Yemen’de Fabrikaları ve Elektrik Santralini Hedef Aldı</p><a href='https://www.tevhidhaber.com/suudi-arabistan-yemende-fabrikalari-ve-elektrik-santralini-hedef-aldi-172630h.htm' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>Tevhid Haber</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Gazze’de Direnişin Silahsızlandırılması Kimin Güvenliğine Hizmet Ediyor?</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Gazze’de Direnişin Silahsızlandırılması Kimin Güvenliğine Hizmet Ediyor?</p><a href='https://www.tevhidhaber.com/gazzede-direnisin-silahsizlandirilmasi-kimin-guvenligine-hizmet-ediyor-172626h.htm' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>Tevhid Haber</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Suudi Arabistan’dan Yemen’e 24 Saatte 135 Saldırı</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Suudi Arabistan’dan Yemen’e 24 Saatte 135 Saldırı</p><a href='https://www.tevhidhaber.com/suudi-arabistandan-yemene-24-saatte-135-saldiri-172625h.htm' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-<article style='border:1px solid #2b2f36;border-radius:10px;padding:14px;margin:12px 0;background:#15181d;'><div style='font-size:12px;color:#9aa4b2;'>BirGun</div><h2 style='margin:6px 0;font-size:18px;color:#f3f4f6;'>Video: Bu art&#x131;k bir onur meselesi... Emeklilerin derdi sadece ekonomik de&#x11F;il! Zeynel Abidin Ergen anlatt&#x131;</h2><p style='margin:6px 0 10px;color:#cbd5e1;font-size:14px;'>Video: Bu art&#x131;k bir onur meselesi... Emeklilerin derdi sadece ekonomik de&#x11F;il! Zeynel Abidin Ergen anlatt&#x131;</p><a href='https://www.birgun.net/tv/youtube?v=6m-U1SZv_iQ' target='_blank' rel='noopener' style='color:#60a5fa;text-decoration:none;font-size:13px;'>Kaynağa git</a></article>
-  </main>
+<body>
+  <header>
+    <div class="top-row">
+      <h1>Katalog Akış</h1>
+      <span class="meta" id="countLabel">Yükleniyor...</span>
+    </div>
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Başlık, özet veya kaynak ara..." autocomplete="off" />
+    </div>
+    <nav id="categoryNav" aria-label="Kategoriler"></nav>
+  </header>
+
+  <main id="feed"></main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="meta" id="modalMeta"></span>
+        <button class="close-btn" id="closeModal" type="button">Kapat</button>
+      </div>
+      <h2 id="modalTitle" style="margin:0 0 10px;font-size:1.15rem;"></h2>
+      <div id="modalBody" style="white-space:pre-line;color:#dce2ec;"></div>
+      <a class="source-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Kaynağa git</a>
+    </div>
+  </div>
+
+  <script>
+    const EMOJI_RE = /[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F]/gu;
+    const cleanText = (v = "") =>
+      String(v)
+        .replace(/<[^>]*>/g, " ")
+        .replace(EMOJI_RE, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    let items = [];
+    let activeCat = "Tümü";
+
+    const feedEl = document.getElementById("feed");
+    const navEl = document.getElementById("categoryNav");
+    const searchEl = document.getElementById("searchInput");
+    const countEl = document.getElementById("countLabel");
+    const backdropEl = document.getElementById("modalBackdrop");
+
+    function normalizeItem(raw, idx) {
+      return {
+        id: raw.id ?? idx,
+        title: cleanText(raw.title || raw.baslik || "Başlıksız"),
+        summary: cleanText(raw.summary || raw.ozet || raw.description || ""),
+        body: cleanText(raw.content || raw.icerik || raw.summary || raw.ozet || ""),
+        category: cleanText(raw.category || raw.kategori || "Genel") || "Genel",
+        source: cleanText(raw.source || raw.kaynak || "Akış"),
+        date: cleanText(raw.date || raw.published || raw.tarih || ""),
+        url: raw.url || raw.link || "#"
+      };
+    }
+
+    function renderNav() {
+      const cats = ["Tümü", ...new Set(items.map(i => i.category))];
+      navEl.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCat = cat;
+          renderNav();
+          renderFeed();
+        };
+        navEl.appendChild(btn);
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById("modalMeta").textContent =
+        [item.source, item.category, item.date].filter(Boolean).join(" • ");
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalBody").textContent = item.body || item.summary || "Detay metni yok.";
+      const link = document.getElementById("modalLink");
+      link.href = item.url || "#";
+      link.style.display = item.url && item.url !== "#" ? "inline-block" : "none";
+      backdropEl.classList.add("open");
+    }
+
+    function renderFeed() {
+      const q = cleanText(searchEl.value).toLowerCase();
+      const filtered = items.filter(item => {
+        const catOk = activeCat === "Tümü" || item.category === activeCat;
+        const hay = `${item.title} ${item.summary} ${item.source}`.toLowerCase();
+        return catOk && (!q || hay.includes(q));
+      });
+
+      countEl.textContent = `${filtered.length} kayıt`;
+      if (!filtered.length) {
+        feedEl.innerHTML = `<div class="empty">Filtreye uygun kayıt bulunamadı.</div>`;
+        return;
+      }
+
+      feedEl.innerHTML = "";
+      filtered.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-top">
+            <span>${item.source} • ${item.category}</span>
+            <span>${item.date}</span>
+          </div>
+          <h2>${item.title}</h2>
+          <p>${item.summary}</p>
+        `;
+        card.onclick = () => openModal(item);
+        feedEl.appendChild(card);
+      });
+    }
+
+    document.getElementById("closeModal").onclick = () => backdropEl.classList.remove("open");
+    backdropEl.onclick = e => {
+      if (e.target === backdropEl) backdropEl.classList.remove("open");
+    };
+    searchEl.oninput = renderFeed;
+
+    fetch("./haberler.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => {
+        const arr = Array.isArray(data) ? data : (data.items || data.haberler || []);
+        items = arr.map(normalizeItem);
+        renderNav();
+        renderFeed();
+      })
+      .catch(() => {
+        countEl.textContent = "Hata";
+        feedEl.innerHTML = `<div class="empty">haberler.json okunamadı.</div>`;
+      });
+  </script>
 </body>
 </html>
