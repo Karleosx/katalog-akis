@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog Akis</title>
+  <style>
+    :root {
+      --bg: #0b0e14; --surface: #121722; --card: #161c2a; --card-elev: #1e2638;
+      --text: #f1f5f9; --body: #cbd5e1; --muted: #94a3b8; --accent: #38bdf8;
+      --border: rgba(148, 163, 184, 0.16); --font-scale: 1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(900px 420px at 50% -120px, rgba(56, 189, 248, 0.14), transparent 70%), var(--bg);
+      color: var(--text); line-height: 1.72; padding-bottom: 86px; -webkit-tap-highlight-color: transparent;
+    }
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 12px 16px 10px; transition: transform 0.24s ease, opacity 0.24s ease; }
+    .topbar.hidden-scroll { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .topbar-inner, .container, .brief-wrap, .add-wrap { max-width: 740px; margin: 0 auto; }
+    .brand-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .brand { margin: 0; font-size: 1.24rem; font-weight: 800; background: linear-gradient(90deg, #f8fafc, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; user-select: none; }
+    .top-actions { display: flex; gap: 6px; }
+    .ghost-btn { border: 1px solid var(--border); background: var(--surface); color: var(--body); border-radius: 9px; padding: 4px 9px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .ghost-btn.active { border-color: var(--accent); color: var(--accent); }
+    #adminBtn { display: none; }
+    body.owner-device #adminBtn { display: inline-flex; align-items: center; }
+    .search-wrap { display: none; margin-bottom: 8px; }
+    .search-wrap.open { display: block; }
+    .search { width: 100%; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.98rem; outline: none; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 2px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--body); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .tab.active { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.65); color: #fff; }
+    .brief-wrap { padding: 14px 16px 0; }
+    .brief-box { background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(22, 28, 42, 0.96)); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 18px; padding: 14px 16px; }
+    .brief-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .brief-headline { margin: 0 0 10px 0; font-size: calc(0.92rem * var(--font-scale)); color: var(--muted); font-weight: 600; }
+    .brief-list { display: grid; gap: 8px; }
+    .brief-row { text-align: left; width: 100%; border: 1px solid var(--border); background: rgba(11, 14, 20, 0.55); border-radius: 12px; padding: 10px 12px; cursor: pointer; display: grid; gap: 3px; }
+    .brief-cat { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
+    .brief-row-title { font-size: calc(0.96rem * var(--font-scale)); color: var(--text); font-weight: 700; }
+    .brief-row-sub { font-size: calc(0.86rem * var(--font-scale)); color: var(--muted); line-height: 1.45; }
+    .add-wrap { display: none; padding: 14px 16px 0; }
+    body.is-admin .add-wrap.open { display: block; }
+    .add-box { background: var(--card); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 18px; padding: 16px; }
+    .add-grid { display: grid; gap: 10px; }
+    .add-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .add-box input, .add-box select, .add-box textarea { width: 100%; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 10px 12px; font-size: 0.94rem; }
+    .add-box textarea { min-height: 76px; resize: vertical; }
+    .dock-player { display: none; max-width: 740px; margin: 14px auto 0; padding: 0 16px; }
+    .dock-player.open { display: block; }
+    .dock-inner { background: #101624; border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+    .dock-stage { background: #05070c; aspect-ratio: 16 / 9; max-height: 300px; width: 100%; }
+    .dock-stage video, .dock-stage iframe, .dock-stage img { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+    .dock-body { padding: 14px 16px 16px; }
+    .dock-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .dock-actions { display: flex; align-items: center; gap: 6px; }
+    .nav-arrow, .close-btn { border: 1px solid var(--border); background: var(--card-elev); color: var(--text); border-radius: 8px; height: 30px; padding: 0 9px; cursor: pointer; font-size: 0.85rem; }
+    .nav-arrow:disabled { opacity: 0.35; cursor: default; }
+    .dock-title { margin: 0 0 8px 0; font-size: calc(1.16rem * var(--font-scale)); line-height: 1.35; }
+    .dock-summary { margin: 0 0 10px 0; color: var(--body); font-size: calc(1rem * var(--font-scale)); }
+    .container { padding: 14px 16px 24px; display: grid; gap: 14px; }
+    body.brief-only #feed, body.brief-only .tabs { display: none; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; }
+    .card.alert-card { border-color: rgba(245, 158, 11, 0.45); }
+    .card.playing-hidden { display: none !important; }
+    .card.is-read { opacity: 0.66; }
+    .read-mark { display: none; font-size: 0.72rem; font-weight: 700; color: #a7f3d0; background: rgba(16, 185, 129, 0.16); padding: 2px 8px; border-radius: 999px; }
+    .card.is-read .read-mark { display: inline-block; }
+    .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+    .cat-badge, .read-pill, .alert-pill { font-size: 0.73rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .cat-badge { background: rgba(56, 189, 248, 0.16); color: #e0f2fe; }
+    .read-pill { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .alert-pill { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+    .source { font-size: 0.78rem; color: var(--muted); }
+    .save-btn { border: 1px solid var(--border); background: var(--card-elev); color: var(--text); border-radius: 10px; padding: 5px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .save-btn.saved { border-color: var(--accent); color: var(--accent); }
+    .media-box { position: relative; border-radius: 15px; overflow: hidden; margin-bottom: 12px; background: #0d121c; aspect-ratio: 16 / 9; cursor: pointer; }
+    .media-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 50%); display: flex; align-items: flex-end; padding: 12px; opacity: 0; transition: opacity 0.2s ease; }
+    .media-box:hover .media-overlay, .media-overlay.always { opacity: 1; }
+    .media-overlay span { background: rgba(11, 14, 20, 0.82); border: 1px solid rgba(255,255,255,0.2); padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+    .title { margin: 0 0 8px 0; font-size: calc(1.18rem * var(--font-scale)); line-height: 1.35; cursor: pointer; }
+    .summary { margin: 0; color: var(--body); font-size: calc(1rem * var(--font-scale)); }
+    mark.kw { background: rgba(245, 158, 11, 0.24); color: #fef3c7; padding: 0 3px; border-radius: 4px; }
+    .details { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .details.open { display: block; }
+    .bullets { margin: 0 0 12px 0; padding-left: 18px; font-size: calc(0.96rem * var(--font-scale)); }
+    .bullets li { margin-bottom: 6px; }
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: block; }
+    .x-box { background: var(--card-elev); border: 1px dashed rgba(56, 189, 248, 0.45); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+    .x-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .x-label { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
+    .mini-copy { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 7px; padding: 3px 9px; font-size: 0.76rem; cursor: pointer; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .time { font-size: 0.8rem; color: var(--muted); }
+    .source-link { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+    .play-btn, .more-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .play-btn { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4); }
+    .empty { text-align: center; color: var(--muted); padding: 36px 16px; background: var(--card); border-radius: 20px; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(11, 14, 20, 0.95); backdrop-filter: blur(14px); border-top: 1px solid var(--border); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+    .bottom-inner { max-width: 740px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    body.is-admin .bottom-inner { grid-template-columns: repeat(5, 1fr); }
+    .nav-item { border: 0; background: transparent; color: var(--muted); border-radius: 12px; padding: 6px 4px; font-size: 0.74rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-item.active { color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    #navAdd { display: none; }
+    body.is-admin #navAdd { display: flex; }
+    .nav-icon { font-size: 1.05rem; line-height: 1; }
+    .toast { position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(80px); background: var(--accent); color: #061018; padding: 9px 16px; border-radius: 999px; font-weight: 700; opacity: 0; transition: all 0.22s ease; z-index: 60; max-width: 92vw; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <h1 class="brand" id="brandTitle" onclick="handleBrandTap()">Katalog Akis</h1>
+        <div class="top-actions">
+          <button class="ghost-btn" type="button" onclick="stepFont(-0.08)">A-</button>
+          <button class="ghost-btn" type="button" onclick="stepFont(0.08)">A+</button>
+          <button class="ghost-btn" id="adminBtn" type="button" onclick="toggleAdmin()">Admin</button>
+        </div>
+      </div>
+      <div class="search-wrap" id="searchWrap">
+        <input id="search" class="search" type="search" placeholder="Haberlerde ara..." oninput="applyFilters()">
+      </div>
+      <div class="tabs" id="tabs"><button class="tab active" type="button" data-cat="all" onclick="selectCategory(this)">Tümü <span class="cnt">2</span></button><button class="tab" type="button" data-cat="gündem" onclick="selectCategory(this)">Gündem <span class="cnt">1</span></button><button class="tab" type="button" data-cat="ekonomi" onclick="selectCategory(this)">Ekonomi <span class="cnt">1</span></button></div>
+    </div>
+  </header>
+
+  <section class="brief-wrap" id="briefSection">
+    <div class="brief-box">
+      <div class="brief-head">
+        <span>GÜNÜN ÖZETİ</span>
+        <span>Son: 27.12 20:31</span>
+      </div>
+      <p class="brief-headline admin-only">Bugün 2 kayıt • Öne çıkanlar: Gündem (1), Ekonomi (1)</p>
+      <div class="brief-list">
+        <button class="brief-row" type="button" onclick="openInPlayer(0)">
+          <span class="brief-cat">Gündem</span>
+          <span class="brief-row-title">Buraya başlığı yaz</span>
+          <span class="brief-row-sub">Buraya kısa özeti yaz.</span>
+        </button>
+        
+        <button class="brief-row" type="button" onclick="openInPlayer(1)">
+          <span class="brief-cat">Ekonomi</span>
+          <span class="brief-row-title">Tel Aviv&#x27;deki Netanyahu Yanlısı Gösterilerde Çatışma: 100&#x27;den Fazla Yaralı</span>
+          <span class="brief-row-sub">İsrail&#x27;in Tel Aviv kentinde eski Başbakan Benjamin Netanyahu&#x27;ya destek amacıyla düzenlenen protestolar şiddet olaylarına sahne old...</span>
+        </button>
+        </div>
+    </div>
+  </section>
+
+  <section class="add-wrap" id="addSection">
+    <div class="add-box">
+      <div class="dock-head">
+        <strong>Haber Ekle</strong>
+        <button class="close-btn" type="button" onclick="closeAddForm()">Kapat</button>
+      </div>
+      <div class="add-grid">
+        <div class="add-row2">
+          <select id="nCat"><option value="Gündem">Gündem</option><option value="Dünya">Dünya</option><option value="Ekonomi">Ekonomi</option><option value="Teknoloji">Teknoloji</option><option value="Bilim">Bilim</option><option value="Spor">Spor</option><option value="Kültür">Kültür</option></select>
+          <input id="nSource" type="text" placeholder="Kaynak (Örn: Özel Not)">
+        </div>
+        <input id="nTitle" type="text" placeholder="Haber başlığı">
+        <textarea id="nSummary" placeholder="Kısa özet"></textarea>
+        <textarea id="nBullets" placeholder="Önemli maddeler (her satır 1 madde)"></textarea>
+        <textarea id="nTweet" placeholder="X taslağı (isteğe bağlı)"></textarea>
+        <div class="add-row2">
+          <input id="nUrl" type="url" placeholder="Kaynak linki (https://...)">
+          <input id="nImg" type="url" placeholder="Görsel URL (https://...)">
+        </div>
+        <div class="add-row2">
+          <button class="play-btn" type="button" onclick="addLocalNews()">Yayına Gönder</button>
+          <button class="more-btn" type="button" onclick="downloadCustomJson()">JSON İndir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dock-player" id="dockPlayer">
+    <div class="dock-inner">
+      <div class="dock-stage" id="dockStage"></div>
+      <div class="dock-body">
+        <div class="dock-head">
+          <span class="cat-badge" id="dockCat"></span>
+          <div class="dock-actions">
+            <button class="nav-arrow" id="prevBtn" type="button" onclick="stepPlayer(-1)" aria-label="Önceki haber">←</button>
+            <button class="nav-arrow" id="nextBtn" type="button" onclick="stepPlayer(1)" aria-label="Sonraki haber">→</button>
+            <button class="close-btn" type="button" onclick="closePlayer()">Kapat</button>
+          </div>
+        </div>
+        <h3 class="dock-title" id="dockTitle"></h3>
+        <p class="dock-summary" id="dockSummary"></p>
+        <ul class="bullets" id="dockBullets"></ul>
+        <div class="admin-only x-box">
+          <div class="x-head">
+            <span class="x-label">Admin • X Taslağı</span>
+            <button class="mini-copy" type="button" onclick="copyTweet(activeIdx)">Kopyala</button>
+          </div>
+          <p id="dockTweet"></p>
+        </div>
+        <div class="card-footer">
+          <span class="time" id="dockTime"></span>
+          <a class="source-link" id="dockLink" href="#" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="feed">
+        <article class="card" id="card-0" data-id="ozel-1" data-cat="gündem" data-search="gündem buraya başlığı yaz buraya kısa özeti yaz. benim notum">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Gündem</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">Benim Notum</span>
+            </div>
+            <button class="save-btn" id="save-0" type="button" onclick="toggleSave('ozel-1', 0)">Kaydet</button>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(0)">Buraya başlığı yaz</h2>
+          <p class="summary">Buraya kısa özeti yaz.</p>
+          <div class="details" id="details-0">
+            <ul class="bullets"><li>Birinci madde</li></ul>
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(0)">Kopyala</button>
+              </div>
+              <p>X için kısa yazı</p>
+            </div>
+            <div class="card-footer">
+              <span class="time">27.12 18:57</span>
+              <a class="source-link" href="#" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(0)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(0, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-1" data-id="19f1ec94281cee3518adc0c62dd3d33dc136cc9c1e5f310305ba4225ec8ad2ab" data-cat="ekonomi" data-search="ekonomi tel aviv&#x27;deki netanyahu yanlısı gösterilerde çatışma: 100&#x27;den fazla yaralı i̇srail&#x27;in tel aviv kentinde eski başbakan benjamin netanyahu&#x27;ya destek amacıyla düzenlenen protestolar şiddet olaylarına sahne oldu. güvenlik kordonlarını aşan göstericiler ile polis arasındaki çatışmalarda onlarca polis memurunun da aralarında bulunduğu 123 kişi yaralanırken, 29 kişi gözaltına alındı. olayların ardından yetkililer itidal çağrısında bulundu. bbc turkish">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Ekonomi</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Turkish</span>
+            </div>
+            <button class="save-btn" id="save-1" type="button" onclick="toggleSave('19f1ec94281cee3518adc0c62dd3d33dc136cc9c1e5f310305ba4225ec8ad2ab', 1)">Kaydet</button>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(1)">Tel Aviv&#x27;deki Netanyahu Yanlısı Gösterilerde Çatışma: 100&#x27;den Fazla Yaralı</h2>
+          <p class="summary">İsrail&#x27;in Tel Aviv kentinde eski Başbakan Benjamin Netanyahu&#x27;ya destek amacıyla düzenlenen protestolar şiddet olaylarına sahne oldu. Güvenlik kordonlarını aşan göstericiler ile polis arasındaki çatışmalarda onlarca polis memurunun da aralarında bulunduğu 123 kişi yaralanırken, 29 kişi gözaltına alındı. Olayların ardından yetkililer itidal çağrısında bulundu.</p>
+          <div class="details" id="details-1">
+            <ul class="bullets"><li>Tel Aviv&#x27;deki ana otoyolu kapatan sağcı göstericilere polisin müdahalesi sonucu 37&#x27;si polis olmak üzere toplam 123 kişi yaralandı.</li><li>Eski Başbakan Netanyahu&#x27;nun destekçileri, Gadi Eisenkot liderliğindeki azınlık hükümetinin istifa etmesini talep ediyor.</li><li>Güvenlik güçleri olaylarla ilgili 29 kişiyi gözaltına alırken, artan şiddet olaylarını görüşmek üzere acil toplantı kararı alındı.</li></ul>
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(1)">Kopyala</button>
+              </div>
+              <p>Tel Aviv&#x27;de eski Başbakan Netanyahu&#x27;ya destek için düzenlenen gösteriler şiddetli çatışmalara dönüştü. Polis müdahalesinde 30&#x27;dan fazla memur dahil 123 kişi yaralandı, 29 kişi gözaltına alındı.</p>
+            </div>
+            <div class="card-footer">
+              <span class="time">27.12 20:31</span>
+              <a class="source-link" href="https://www.bbc.com/turkce/articles/c5rmm77glj4go?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(1)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(1, this)">Detay</button>
+          </div>
+        </article>
+        </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-inner">
+      <button class="nav-item active" id="navFeed" type="button" onclick="setView('all')">
+        <span class="nav-icon">⌂</span>
+        <span>Akış</span>
+      </button>
+      <button class="nav-item" id="navBrief" type="button" onclick="setView('brief')">
+        <span class="nav-icon">☰</span>
+        <span>Günün Özeti</span>
+      </button>
+      <button class="nav-item" id="navSaved" type="button" onclick="setView('saved')">
+        <span class="nav-icon">🔖</span>
+        <span id="savedLabel">Kaydedilen</span>
+      </button>
+      <button class="nav-item" id="navSearch" type="button" onclick="openSearchBar()">
+        <span class="nav-icon">⌕</span>
+        <span>Ara</span>
+      </button>
+      <button class="nav-item" id="navAdd" type="button" onclick="openAddForm()">
+        <span class="nav-icon">+</span>
+        <span>Haber Ekle</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast">Kopyalandı</div>
+
+  <script>
+    const BASE_NEWS = [{"idx": 0, "id": "ozel-1", "category": "Gündem", "source": "Benim Notum", "title": "Buraya başlığı yaz", "summary": "Buraya kısa özeti yaz.", "bullets": ["Birinci madde"], "tweet": "X için kısa yazı", "url": "#", "time": "27.12 18:57", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 1, "id": "19f1ec94281cee3518adc0c62dd3d33dc136cc9c1e5f310305ba4225ec8ad2ab", "category": "Ekonomi", "source": "BBC Turkish", "title": "Tel Aviv'deki Netanyahu Yanlısı Gösterilerde Çatışma: 100'den Fazla Yaralı", "summary": "İsrail'in Tel Aviv kentinde eski Başbakan Benjamin Netanyahu'ya destek amacıyla düzenlenen protestolar şiddet olaylarına sahne oldu. Güvenlik kordonlarını aşan göstericiler ile polis arasındaki çatışmalarda onlarca polis memurunun da aralarında bulunduğu 123 kişi yaralanırken, 29 kişi gözaltına alındı. Olayların ardından yetkililer itidal çağrısında bulundu.", "bullets": ["Tel Aviv'deki ana otoyolu kapatan sağcı göstericilere polisin müdahalesi sonucu 37'si polis olmak üzere toplam 123 kişi yaralandı.", "Eski Başbakan Netanyahu'nun destekçileri, Gadi Eisenkot liderliğindeki azınlık hükümetinin istifa etmesini talep ediyor.", "Güvenlik güçleri olaylarla ilgili 29 kişiyi gözaltına alırken, artan şiddet olaylarını görüşmek üzere acil toplantı kararı alındı."], "tweet": "Tel Aviv'de eski Başbakan Netanyahu'ya destek için düzenlenen gösteriler şiddetli çatışmalara dönüştü. Polis müdahalesinde 30'dan fazla memur dahil 123 kişi yaralandı, 29 kişi gözaltına alındı.", "url": "https://www.bbc.com/turkce/articles/c5rmm77glj4go?at_medium=RSS&at_campaign=rss", "time": "27.12 20:31", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}];
+    const ADMIN_PIN = "2014";
+    const JSONBIN_ID = "6b3143d920bef432c7483557";
+    const JSONBIN_KEY = "$2a$10$drKckiueEQPoxRyg2c635uo3wI6vXRTqSrOpyqFETJdLI4yWIeFIG";
+    const JSONBIN_HEADER = "X-Access-Key";
+    const READ_KEY = "ka_read_ids_v1";
+    const SAVED_KEY = "ka_saved_ids_v1";
+    const ADMIN_DEVICE_KEY = "ka_owner_device_v1";
+    const ADMIN_ACTIVE_KEY = "ka_admin_active_v1";
+    const LOCAL_NEWS_KEY = "ka_local_news_v1";
+
+    let NEWS_DATA = [];
+    let CLOUD_NEWS = [];
+    let activeCat = "all";
+    let viewMode = "all";
+    let activeIdx = null;
+    let fontScale = 1.0;
+    let lastScrollY = window.scrollY;
+    let brandTapCount = 0;
+    let brandTapTimer = null;
+
+    function loadSet(key) {
+      try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }
+      catch { return new Set(); }
+    }
+    function saveSet(key, set) {
+      try { localStorage.setItem(key, JSON.stringify([...set])); } catch {}
+    }
+    function loadLocalNews() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_NEWS_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveLocalNews(arr) {
+      try { localStorage.setItem(LOCAL_NEWS_KEY, JSON.stringify(arr)); } catch {}
+    }
+
+    let readIds = loadSet(READ_KEY);
+    let savedIds = loadSet(SAVED_KEY);
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+    }
+
+    function hasCloudBox() {
+      return Boolean(JSONBIN_ID && JSONBIN_KEY);
+    }
+
+    function normalizeCloudRecord(rec) {
+      if (Array.isArray(rec)) return rec;
+      if (rec && Array.isArray(rec.haberler)) return rec.haberler;
+      return [];
+    }
+
+    async function fetchCloudNews() {
+      if (!hasCloudBox()) return [];
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_ID}/latest`, {
+          headers: { [JSONBIN_HEADER]: JSONBIN_KEY }
+        });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return normalizeCloudRecord(data && data.record);
+      } catch {
+        return [];
+      }
+    }
+
+    async function pushCloudNews(list) {
+      if (!hasCloudBox()) return false;
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_ID}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            [JSONBIN_HEADER]: JSONBIN_KEY
+          },
+          body: JSON.stringify(list.slice(0, 100))
+        });
+        if (!res.ok) {
+          const txt = await res.text().catch(() => "");
+          showToast(`Kutu ${res.status}: ${txt.slice(0, 45) || "reddedildi"}`);
+          return false;
+        }
+        return true;
+      } catch (err) {
+        showToast("Kutu baglanti hatasi");
+        return false;
+      }
+    }
+
+    function renderExtraCards() {
+      const localArr = loadLocalNews();
+      const feed = document.getElementById("feed");
+      feed.querySelectorAll(".card.local-added").forEach(el => el.remove());
+
+      const seen = new Set();
+      const extra = [];
+      [...CLOUD_NEWS, ...localArr].forEach(rec => {
+        const key = rec.hash || rec.title;
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        extra.push(rec);
+      });
+
+      const mappedExtra = extra.map((rec, i) => ({
+        ...rec,
+        idx: i,
+        id: rec.hash || ("local_" + i)
+      }));
+      const mappedBase = BASE_NEWS.map((rec, i) => ({
+        ...rec,
+        idx: extra.length + i
+      }));
+      NEWS_DATA = [...mappedExtra, ...mappedBase];
+
+      const frag = document.createDocumentFragment();
+      mappedExtra.forEach(item => {
+        const bullets = Array.isArray(item.bullets) ? item.bullets.filter(Boolean) : [];
+        const bulletsHtml = bullets.length
+          ? `<ul class="bullets">${bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+          : "";
+        const mediaHtml = item.image_url
+          ? `<div class="media-box" onclick="openInPlayer(${item.idx})"><img src="${escapeHtml(item.image_url)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"><div class="media-overlay"><span>Oynatıcıda Aç</span></div></div>`
+          : "";
+        const art = document.createElement("article");
+        art.className = "card local-added";
+        art.id = "card-" + item.idx;
+        art.dataset.id = item.id;
+        art.dataset.cat = String(item.category || "gündem").toLowerCase();
+        art.dataset.search = (item.category + " " + item.title + " " + item.summary + " " + item.source).toLowerCase();
+        art.innerHTML = `
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">${escapeHtml(item.category)}</span>
+              <span class="read-pill">${item.read_minutes || 1} dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              <span class="source">${escapeHtml(item.source || "Özel")}</span>
+            </div>
+            <button class="save-btn" id="save-${item.idx}" type="button" onclick="toggleSave('${escapeHtml(item.id)}', ${item.idx})">Kaydet</button>
+          </div>
+          ${mediaHtml}
+          <h2 class="title" onclick="openInPlayer(${item.idx})">${escapeHtml(item.title)}</h2>
+          <p class="summary">${escapeHtml(item.summary)}</p>
+          <div class="details" id="details-${item.idx}">
+            ${bulletsHtml}
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(${item.idx})">Kopyala</button>
+              </div>
+              <p>${escapeHtml(item.tweet || "")}</p>
+            </div>
+            <div class="card-footer">
+              <span class="time">${escapeHtml(item.time || "Şimdi")}</span>
+              <a class="source-link" href="${escapeHtml(item.url || "#")}" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(${item.idx})">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(${item.idx}, this)">Detay</button>
+          </div>
+        `;
+        frag.appendChild(art);
+      });
+      feed.prepend(frag);
+    }
+
+    async function addLocalNews() {
+      const title = (document.getElementById("nTitle").value || "").trim();
+      const summary = (document.getElementById("nSummary").value || "").trim();
+      if (!title || !summary) { showToast("Başlık ve özet yaz"); return; }
+      const category = document.getElementById("nCat").value || "Gündem";
+      const source = (document.getElementById("nSource").value || "").trim() || "Özel Not";
+      const bullets = (document.getElementById("nBullets").value || "")
+        .split("\n").map(s => s.trim()).filter(Boolean);
+      const tweet = (document.getElementById("nTweet").value || "").trim() || (title + " - " + summary.slice(0, 140));
+      const url = (document.getElementById("nUrl").value || "").trim() || "#";
+      const image_url = (document.getElementById("nImg").value || "").trim();
+
+      const wordCount = (title + " " + summary + " " + bullets.join(" ")).split(/\s+/).filter(Boolean).length;
+      const read_minutes = Math.max(1, Math.round(wordCount / 190));
+
+      const rec = {
+        hash: "local_" + Date.now(),
+        category,
+        source,
+        title,
+        summary,
+        bullets,
+        tweet,
+        url,
+        time: "Şimdi",
+        read_minutes,
+        alerts: [],
+        image_url,
+        video_type: "",
+        video_url: "",
+        has_video: false
+      };
+
+      const localArr = loadLocalNews();
+      localArr.unshift(rec);
+      saveLocalNews(localArr);
+
+      let sent = false;
+      if (hasCloudBox()) {
+        const currentCloud = await fetchCloudNews();
+        currentCloud.unshift(rec);
+        sent = await pushCloudNews(currentCloud);
+        if (sent) CLOUD_NEWS = currentCloud;
+      }
+
+      ["nTitle", "nSummary", "nBullets", "nTweet", "nSource", "nUrl", "nImg"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      renderExtraCards();
+      syncReadAndSavedUI();
+      closeAddForm();
+      if (sent) showToast("Yayına gönderildi");
+      else if (!hasCloudBox()) showToast("Telefona eklendi (kutu hatası)");
+    }
+
+    function downloadCustomJson() {
+      const arr = loadLocalNews().map(item => ({
+        hash: item.hash,
+        source: item.source,
+        url: item.url || "#",
+        original_title: item.title,
+        fetched_at: new Date().toISOString(),
+        media: { image_url: item.image_url || "", video_type: "", video_url: "" },
+        analysis: {
+          kategori: item.category,
+          ozgun_baslik: item.title,
+          kisa_ozet: item.summary,
+          onemli_maddeler: item.bullets || [],
+          x_paylasimi: item.tweet || ""
+        }
+      }));
+      const blob = new Blob([JSON.stringify(arr, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ozel_haberler.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("ozel_haberler.json indirildi");
+    }
+
+    function openAddForm() {
+      document.getElementById("addSection").classList.add("open");
+      document.getElementById("navAdd").classList.add("active");
+      document.getElementById("addSection").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("nTitle").focus(), 300);
+    }
+
+    function closeAddForm() {
+      document.getElementById("addSection").classList.remove("open");
+      document.getElementById("navAdd").classList.remove("active");
+    }
+
+    function setAdminState(active, persistDevice = true) {
+      if (persistDevice) {
+        try { localStorage.setItem(ADMIN_DEVICE_KEY, "1"); } catch {}
+      }
+      try { localStorage.setItem(ADMIN_ACTIVE_KEY, active ? "1" : "0"); } catch {}
+      document.body.classList.add("owner-device");
+      document.body.classList.toggle("is-admin", active);
+      document.getElementById("adminBtn").classList.toggle("active", active);
+      document.getElementById("adminBtn").textContent = active ? "Admin Açık" : "Admin";
+      if (!active) closeAddForm();
+    }
+
+    function initAdminSession() {
+      let isOwner = false, isActive = false;
+      try {
+        isOwner = localStorage.getItem(ADMIN_DEVICE_KEY) === "1";
+        isActive = localStorage.getItem(ADMIN_ACTIVE_KEY) === "1";
+      } catch {}
+      if (isOwner) {
+        document.body.classList.add("owner-device");
+        if (isActive) {
+          document.body.classList.add("is-admin");
+          document.getElementById("adminBtn").classList.add("active");
+          document.getElementById("adminBtn").textContent = "Admin Açık";
+        }
+      }
+    }
+
+    function handleBrandTap() {
+      brandTapCount += 1;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1200);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        if (localStorage.getItem(ADMIN_DEVICE_KEY) === "1") {
+          setAdminState(true, true);
+          showToast("Admin modu açıldı");
+          return;
+        }
+        const pin = prompt("Admin PIN:");
+        if (pin === ADMIN_PIN) {
+          setAdminState(true, true);
+          showToast("Bu cihaz admin olarak kaydedildi");
+        } else if (pin !== null) {
+          showToast("PIN hatalı");
+        }
+      }
+    }
+
+    function toggleAdmin() {
+      const active = !document.body.classList.contains("is-admin");
+      setAdminState(active, true);
+      showToast(active ? "Admin modu açıldı" : "Admin kapatıldı");
+    }
+
+    function syncReadAndSavedUI() {
+      NEWS_DATA.forEach(item => {
+        const card = document.getElementById("card-" + item.idx);
+        const btn = document.getElementById("save-" + item.idx);
+        if (card) card.classList.toggle("is-read", readIds.has(item.id));
+        if (btn) {
+          const isSaved = savedIds.has(item.id);
+          btn.classList.toggle("saved", isSaved);
+          btn.textContent = isSaved ? "Kaydedildi" : "Kaydet";
+        }
+      });
+      document.getElementById("savedLabel").textContent = "Kaydedilen (" + savedIds.size + ")";
+    }
+
+    function markRead(id) { if (!id) return; readIds.add(id); saveSet(READ_KEY, readIds); syncReadAndSavedUI(); }
+    function toggleSave(id) {
+      if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+      saveSet(SAVED_KEY, savedIds); syncReadAndSavedUI();
+      showToast(savedIds.has(id) ? "Kaydedilenlere eklendi" : "Kaydedilenlerden çıkarıldı");
+      if (viewMode === "saved") applyFilters();
+    }
+    function stepFont(d) { fontScale = Math.min(1.24, Math.max(0.9, +(fontScale + d).toFixed(2))); document.documentElement.style.setProperty("--font-scale", fontScale); }
+    function getVisibleIndices() {
+      const q = (document.getElementById("search").value || "").trim().toLowerCase();
+      return NEWS_DATA.filter(item => {
+        const c = document.getElementById("card-" + item.idx);
+        if (!c) return false;
+        return (viewMode !== "saved" || savedIds.has(item.id)) && (activeCat === "all" || c.dataset.cat === activeCat) && (!q || (c.dataset.search || "").includes(q));
+      }).map(item => item.idx);
+    }
+    function updateNavArrows() {
+      const prevBtn = document.getElementById("prevBtn"), nextBtn = document.getElementById("nextBtn");
+      if (!prevBtn || !nextBtn || activeIdx === null) return;
+      const list = getVisibleIndices(), pos = list.indexOf(activeIdx);
+      prevBtn.disabled = pos <= 0; nextBtn.disabled = pos === -1 || pos >= list.length - 1;
+    }
+    function stepPlayer(d) { if (activeIdx === null) return; const list = getVisibleIndices(), pos = list.indexOf(activeIdx); if (pos !== -1 && list[pos + d] !== undefined) openInPlayer(list[pos + d]); }
+    function syncHiddenCard() { document.querySelectorAll(".card").forEach(c => c.classList.remove("playing-hidden")); if (activeIdx !== null) { const c = document.getElementById("card-" + activeIdx); if (c) c.classList.add("playing-hidden"); } }
+
+    function openInPlayer(idx) {
+      const item = NEWS_DATA[idx]; if (!item) return;
+      if (viewMode === "brief") setView("all", false);
+      activeIdx = idx; markRead(item.id); syncHiddenCard();
+      const dock = document.getElementById("dockPlayer"), stage = document.getElementById("dockStage");
+      if (item.video_type === "mp4" && item.video_url) stage.innerHTML = `<video src="${item.video_url}" poster="${item.image_url || ""}" controls autoplay playsinline></video>`;
+      else if (item.video_type === "embed" && item.video_url) { const sep = item.video_url.includes("?") ? "&" : "?"; stage.innerHTML = `<iframe src="${item.video_url}${sep}autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; }
+      else if (item.image_url) stage.innerHTML = `<img src="${item.image_url}" alt="">`;
+      else stage.innerHTML = `<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#94a3b8;padding:16px;text-align:center;">Bu haberde gömülü video yok; özet aşağıda.</div>`;
+      document.getElementById("dockCat").textContent = item.category + " • " + item.source + " • " + item.read_minutes + " dk okuma";
+      document.getElementById("dockTitle").textContent = item.title;
+      document.getElementById("dockSummary").textContent = item.summary;
+      document.getElementById("dockTweet").textContent = item.tweet || "";
+      document.getElementById("dockTime").textContent = item.time || "";
+      document.getElementById("dockLink").href = item.url || "#";
+      document.getElementById("dockBullets").innerHTML = (item.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join("");
+      updateNavArrows(); dock.classList.add("open");
+      document.getElementById("topbar").classList.remove("hidden-scroll");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closePlayer() { activeIdx = null; syncHiddenCard(); document.getElementById("dockStage").innerHTML = ""; document.getElementById("dockPlayer").classList.remove("open"); }
+    function selectCategory(btn) { activeCat = btn.dataset.cat || "all"; document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); btn.classList.add("active"); applyFilters(); }
+    function setView(mode, scroll = true) {
+      viewMode = mode; document.body.classList.toggle("brief-only", mode === "brief");
+      document.getElementById("navFeed").classList.toggle("active", mode === "all");
+      document.getElementById("navBrief").classList.toggle("active", mode === "brief");
+      document.getElementById("navSaved").classList.toggle("active", mode === "saved");
+      applyFilters(); if (scroll) { document.getElementById("topbar").classList.remove("hidden-scroll"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    }
+    function openSearchBar() { if (viewMode === "brief") setView("all", false); const w = document.getElementById("searchWrap"); document.getElementById("topbar").classList.remove("hidden-scroll"); w.classList.add("open"); document.getElementById("search").focus(); }
+    function toggleDetails(idx, btn) { const item = NEWS_DATA[idx]; if (item) markRead(item.id); const el = document.getElementById("details-" + idx); if (!el) return; const open = el.classList.toggle("open"); if (btn) btn.textContent = open ? "Kapat" : "Detay"; }
+    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-9999px";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; }
+      document.body.removeChild(ta); return ok;
+    }
+    function copyTweet(idx) {
+      const item = NEWS_DATA[idx], text = item ? (item.tweet || "") : "";
+      if (!text) { showToast("Kopyalanacak X taslağı yok"); return; }
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("X taslağı kopyalandı")).catch(() => { if (fallbackCopy(text)) showToast("X taslağı kopyalandı"); else prompt("X taslağını kopyala:", text); });
+      } else { if (fallbackCopy(text)) showToast("X taslağı kopyalandı"); else prompt("X taslağını kopyala:", text); }
+    }
+    function applyFilters() {
+      const q = (document.getElementById("search").value || "").trim().toLowerCase();
+      document.querySelectorAll(".card").forEach(card => {
+        const id = card.dataset.id;
+        const ok = (viewMode !== "saved" || savedIds.has(id)) && (activeCat === "all" || card.dataset.cat === activeCat) && (!q || (card.dataset.search || "").includes(q));
+        card.style.display = ok ? "" : "none";
+      });
+      syncHiddenCard(); updateNavArrows();
+    }
+    window.addEventListener("scroll", () => { const y = window.scrollY, bar = document.getElementById("topbar"); if (y > 110 && y > lastScrollY + 8) bar.classList.add("hidden-scroll"); else if (y < lastScrollY - 8 || y < 60) bar.classList.remove("hidden-scroll"); lastScrollY = y; }, { passive: true });
+
+    (async function boot() {
+      renderExtraCards();
+      initAdminSession();
+      syncReadAndSavedUI();
+      if (hasCloudBox()) {
+        CLOUD_NEWS = await fetchCloudNews();
+        renderExtraCards();
+        syncReadAndSavedUI();
+      }
+    })();
+  </script>
+</body>
+</html>
