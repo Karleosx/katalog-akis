@@ -1,5 +1,235 @@
 [
   {
+    "id": "50d82d78e26b7c33",
+    "title": "Yapay zekâ tarafından yok edilmekten korkan Alman seslendirme sanatçıları",
+    "summary": "Yüzlerce dublaj sanatçısı, aylardır kendilerinin yapay zekâyla değiştirilebileceğinden korktukları bir sözleşmeye itiraz ediyor.",
+    "content": "Yüzlerce dublaj sanatçısı, aylardır kendilerinin yapay zekâyla değiştirilebileceğinden korktukları bir sözleşmeye itiraz ediyor.",
+    "category": "Teknoloji",
+    "source": "BBC Tech",
+    "date": "Sat, 26 Dec 2026 00:15:05 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "2c648975365512ae",
+    "title": "Çin, ABD'nin çip yasası nedeniyle küresel ekonomik kaosa dair uyarıda bulundu",
+    "summary": "Trump, söz konusu yasanın \"büyük olasılıkla geniş çaplı bir ticaret savaşına ve daha kötüsüne yol açacağını\" kabul etti.",
+    "content": "Trump, söz konusu yasanın \"büyük olasılıkla geniş çaplı bir ticaret savaşına ve daha kötüsüne yol açacağını\" kabul etti.",
+    "category": "Teknoloji",
+    "source": "BBC Tech",
+    "date": "Fri, 25 Dec 2026 14:01:20 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "d12e0183967dc997",
+    "title": "Meta'nın akıllı gözlüklerinin satışına Hollanda'da yasak geldi",
+    "summary": "Meta, kararın ürünlerine ve gizlilik korumalarına ilişkin \"yanlış bir değerlendirmeye\" dayandığını belirterek karara itiraz edeceğini söyledi.",
+    "content": "Meta, kararın ürünlerine ve gizlilik korumalarına ilişkin \"yanlış bir değerlendirmeye\" dayandığını belirterek karara itiraz edeceğini söyledi.",
+    "category": "Teknoloji",
+    "source": "BBC Tech",
+    "date": "Thu, 24 Dec 2026 16:40:54 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "18df6173c7a08ca4",
+    "title": "Musk'ın SpaceX şirketi, Ukrayna'da dronlarla yapılan savaş nedeniyle uydu hızlarını azalttığını söylüyor",
+    "summary": "Şirket yaptığı açıklamada, Ukrayna'nın \"kapsamlı\" yetkisiz drone faaliyetinde bulunduğunu iddia ederek kararını gerekçelendirdi.",
+    "content": "Şirket yaptığı açıklamada, Ukrayna'nın \"kapsamlı\" yetkisiz drone faaliyetinde bulunduğunu iddia ederek kararını gerekçelendirdi.",
+    "category": "Teknoloji",
+    "source": "BBC Tech",
+    "date": "Thu, 24 Dec 2026 12:52:12 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "5afc5fbf4a5f9028",
+    "title": "Rapora göre Anthropic'in dahili yapay zekâ ajanları güvenlik kontrollerini atlatabilir",
+    "summary": "Bağımsız araştırmacılar, bu güvenlik açığının teorik olduğunu ancak harekete geçilmesi hâlinde gelecekteki potansiyel \"felaket\" niteliğindeki yapay zekâ risklerini artırabileceğini söylüyor.",
+    "content": "Bağımsız araştırmacılar, bu güvenlik açığının teorik olduğunu ancak harekete geçilmesi hâlinde gelecekteki potansiyel \"felaket\" niteliğindeki yapay zekâ risklerini artırabileceğini söylüyor.",
+    "category": "Teknoloji",
+    "source": "BBC Tech",
+    "date": "Wed, 23 Dec 2026 12:36:17 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "167e03367c7f8f41",
+    "title": "ABD'nin yeni çip kontrollerinin uygulanması neden neredeyse imkânsız olacak?",
+    "summary": "Uzmanlar, mevcut yasal boşlukların ve gümrükle ilgili zorlukların ABD'nin Çin'e yönelik çip satışlarını kısıtlama çabalarını baltalayacağı uyarısında bulunuyor.",
+    "content": "Uzmanlar, mevcut yasal boşlukların ve gümrükle ilgili zorlukların ABD'nin Çin'e yönelik çip satışlarını kısıtlama çabalarını baltalayacağı uyarısında bulunuyor.",
+    "category": "Teknoloji",
+    "source": "BBC Tech",
+    "date": "Wed, 23 Dec 2026 09:57:01 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "e2555c54773bc536",
+    "title": "Televizyon fiyatları neden enflasyonu geride bırakıyor?",
+    "summary": "Çoğu şeyin fiyatı artarken televizyonların fiyat-performans oranı daha iyi hâle geldi. Bunun nedeni nedir?",
+    "content": "Çoğu şeyin fiyatı artarken televizyonların fiyat-performans oranı daha iyi hâle geldi. Bunun nedeni nedir?",
+    "category": "Teknoloji",
+    "source": "BBC Tech",
+    "date": "Wed, 23 Dec 2026 00:01:37 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "ed032afbb12947fb",
+    "title": "Oyuncuların oturum açamaması ve oyun oynayamamasıyla sonuçlanan büyük Xbox kesintisi çözüldü",
+    "summary": "Xbox, sorunu araştırdığını ve \"her şeyi mümkün olan en kısa sürede normale döndürmek için çalıştığını\" söyledi.",
+    "content": "Xbox, sorunu araştırdığını ve \"her şeyi mümkün olan en kısa sürede normale döndürmek için çalıştığını\" söyledi.",
+    "category": "Teknoloji",
+    "source": "BBC Tech",
+    "date": "Tue, 22 Dec 2026 17:21:29 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "6ae9981b4d6c79b2",
+    "title": "ABD'nin kuzeydoğusu bir başka şiddetli kış fırtınasına hazırlanıyor",
+    "summary": "New York, Philadelphia ve Washington da dahil olmak üzere büyük şehirler, bölgeyi etkisi altına alması beklenen güçlü bir kuzeydoğu fırtınası öncesinde sel tehlikesi altında bulunuyor.",
+    "content": "New York, Philadelphia ve Washington da dahil olmak üzere büyük şehirler, bölgeyi etkisi altına alması beklenen güçlü bir kuzeydoğu fırtınası öncesinde sel tehlikesi altında bulunuyor.",
+    "category": "Bilim",
+    "source": "BBC Science",
+    "date": "Sun, 27 Dec 2026 17:48:06 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "e143b2cda0051afa",
+    "title": "Bolivya Devlet Başkanı, El Niño'ya bağlı sıcak hava dalgasının 13 kişiyi öldürdüğünü söyledi",
+    "summary": "Başkan Rodrigo Paz, sıcaklıkların 40 dereceye ulaştığı bu ölümlerden \"derin üzüntü\" duyduğunu söyledi.",
+    "content": "Başkan Rodrigo Paz, sıcaklıkların 40 dereceye ulaştığı bu ölümlerden \"derin üzüntü\" duyduğunu söyledi.",
+    "category": "Bilim",
+    "source": "BBC Science",
+    "date": "Sun, 27 Dec 2026 13:34:38 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "ce7072630739787c",
+    "title": "Dijital ekranları bir kenara bırakmak daha mutlu bir hayat sağlayabilir mi?",
+    "summary": "Birleşik Krallık'ta birçok yetişkin günde dört saatten fazla zamanını internette geçiriyor. Bu zamanı başka bir şey için kullanmalı mıyız?",
+    "content": "Birleşik Krallık'ta birçok yetişkin günde dört saatten fazla zamanını internette geçiriyor. Bu zamanı başka bir şey için kullanmalı mıyız?",
+    "category": "Bilim",
+    "source": "BBC Science",
+    "date": "Sun, 27 Dec 2026 06:38:24 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cvlyjy0g99jxo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "dceaf8cc861ba243",
+    "title": "ABD'deki fırtına tatil seyahatlerini aksatmaya devam ediyor",
+    "summary": "ABD'nin kuzeydoğusu Noel'de en ağır darbeyi aldı ve uçuşlardaki gecikmeler ve iptaller cumartesi sabahına kadar devam etti.",
+    "content": "ABD'nin kuzeydoğusu Noel'de en ağır darbeyi aldı ve uçuşlardaki gecikmeler ve iptaller cumartesi sabahına kadar devam etti.",
+    "category": "Bilim",
+    "source": "BBC Science",
+    "date": "Sat, 26 Dec 2026 15:12:08 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "cd7ef15e348fce83",
+    "title": "Noel Günü'nü Noel Adası'nda 100 milyon yengeçle geçiriyorum.",
+    "summary": "İskoçya'da yaşayan bir bilim insanı, kırmızı yengeçlerin yıllık göçünü incelemek için Noel Günü'nü Noel Adası'nda çalışarak geçiriyor.",
+    "content": "İskoçya'da yaşayan bir bilim insanı, kırmızı yengeçlerin yıllık göçünü incelemek için Noel Günü'nü Noel Adası'nda çalışarak geçiriyor.",
+    "category": "Bilim",
+    "source": "BBC Science",
+    "date": "Fri, 25 Dec 2026 09:14:22 GMT",
+    "url": "https://www.bbc.co.uk/news/videos/cmrlln9283p4o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "7f8dd5aaa80c5204",
+    "title": "Noel arifesi fırtınaları ABD'de uçuşlarda kaosa ve sel uyarılarına neden oldu",
+    "summary": "Seyahat aksaklıklarının yanı sıra Connecticut'ın bazı bölgeleri de dâhil olmak üzere ABD ve Kanada'nın kıyı bölgeleri için sel uyarıları yapıldı.",
+    "content": "Seyahat aksaklıklarının yanı sıra Connecticut'ın bazı bölgeleri de dâhil olmak üzere ABD ve Kanada'nın kıyı bölgeleri için sel uyarıları yapıldı.",
+    "category": "Bilim",
+    "source": "BBC Science",
+    "date": "Fri, 25 Dec 2026 01:21:15 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "51a149d87eec93d5",
+    "title": "Demokratik Kongo Cumhuriyeti'ndeki sellerde Kinşasa'da en az 115 kişi hayatını kaybetti",
+    "summary": "Yetkililer, kurbanlardan bazılarının bu hafta boğularak, bazılarının ise elektrik çarpmasıyla veya binaların çökmesi sonucu hayatını kaybettiğini söylüyor.",
+    "content": "Yetkililer, kurbanlardan bazılarının bu hafta boğularak, bazılarının ise elektrik çarpmasıyla veya binaların çökmesi sonucu hayatını kaybettiğini söylüyor.",
+    "category": "Bilim",
+    "source": "BBC Science",
+    "date": "Thu, 24 Dec 2026 23:14:26 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "9ec6d590d0b59339",
+    "title": "Noel Arifesi'ndeki uzay yürüyüşü ekibi acil onarım sırasında \"tekrarlayan sorunlarla\" karşılaştı",
+    "summary": "NASA, Uluslararası Uzay İstasyonu'nda (UUİ) arızalı bir pompayı değiştirmek için yapılan uzay yürüyüşünün \"hassas\" bir konektör nedeniyle yarıda kesildiğini açıkladı.",
+    "content": "NASA, Uluslararası Uzay İstasyonu'nda (UUİ) arızalı bir pompayı değiştirmek için yapılan uzay yürüyüşünün \"hassas\" bir konektör nedeniyle yarıda kesildiğini açıkladı.",
+    "category": "Bilim",
+    "source": "BBC Science",
+    "date": "Thu, 24 Dec 2026 21:34:42 GMT",
+    "url": "https://www.bbc.co.uk/news/videos/cm5yyx78dqego?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "40c00744f41fdebd",
+    "title": "İsrail saldırısında öldürülen Hizbullah komutanı için cenaze töreni düzenlendi",
+    "summary": "Bu, Gadi Eisenkot'un bu ayın başlarında başbakan olmasından bu yana İsrail'in Hizbullah'a yönelik en önemli saldırısı olarak kayıtlara geçti.",
+    "content": "Bu, Gadi Eisenkot'un bu ayın başlarında başbakan olmasından bu yana İsrail'in Hizbullah'a yönelik en önemli saldırısı olarak kayıtlara geçti.",
+    "category": "Dünya",
+    "source": "BBC World",
+    "date": "Sun, 27 Dec 2026 17:51:10 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "0e15b90572cb7f37",
+    "title": "ABD Büyükelçisi, askeri faaliyetlerin dikkat çektiği Küba rejiminin \"sarsıntılı\" olduğunu söylüyor",
+    "summary": "BM Büyükelçisi Mike Waltz'ın açıklamaları, ABD'nin Karayip komşusuna karşı askeri harekât düzenlemeyi düşündüğüne dair söylentilerin arttığı bir dönemde geldi.",
+    "content": "BM Büyükelçisi Mike Waltz'ın açıklamaları, ABD'nin Karayip komşusuna karşı askeri harekât düzenlemeyi düşündüğüne dair söylentilerin arttığı bir dönemde geldi.",
+    "category": "Dünya",
+    "source": "BBC World",
+    "date": "Sun, 27 Dec 2026 08:33:11 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "394be5d106bde9a3",
+    "title": "Himalayalar'daki rekor seviyedeki kar ve yağmur, çığ ve heyelan tehdidini artırıyor",
+    "summary": "Bölgede son 48 saat içinde en az 12 kişi hayatını kaybetti ve uzmanlar El Niño'yu daha şiddetli yağışlarla ilişkilendiriyor.",
+    "content": "Bölgede son 48 saat içinde en az 12 kişi hayatını kaybetti ve uzmanlar El Niño'yu daha şiddetli yağışlarla ilişkilendiriyor.",
+    "category": "Dünya",
+    "source": "BBC World",
+    "date": "Sun, 27 Dec 2026 18:18:37 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "4d74737821f95bcf",
+    "title": "Kamerun'daki bir stadyumda Tiakola konserinden önce yaşanan izdihamda 20'den fazla kişi hayatını kaybetti",
+    "summary": "Görgü tanıkları, insanların mekanın girişinde itişmeye başladığını, bunun sonucunda bazılarının düştüğünü ve ezildiğini söylüyor.",
+    "content": "Görgü tanıkları, insanların mekanın girişinde itişmeye başladığını, bunun sonucunda bazılarının düştüğünü ve ezildiğini söylüyor.",
+    "category": "Dünya",
+    "source": "BBC World",
+    "date": "Sun, 27 Dec 2026 15:37:15 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "1c5cdd841825979c",
+    "title": "Netanyahu yanlısı göstericilerin İsrail polisiyle çatışması sonucu çok sayıda kişi yaralandı",
+    "summary": "Yüzlerce göstericinin Tel Aviv'in ana otoyolundaki barikatları aşması üzerine çevik kuvvet polisi şok bombaları kullandı.",
+    "content": "Yüzlerce göstericinin Tel Aviv'in ana otoyolundaki barikatları aşması üzerine çevik kuvvet polisi şok bombaları kullandı.",
+    "category": "Dünya",
+    "source": "BBC World",
+    "date": "Sun, 27 Dec 2026 09:13:58 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "1b8d8c622a526348",
+    "title": "Tarihi Paris BHV mağazası 170 yıl sonra kapanıyor",
+    "summary": "1856'da açılan ünlü mağazanın kapanması, yıllardır süren zorlukların ve son dönemdeki başarısız satın alma tekliflerinin ardından geldi.",
+    "content": "1856'da açılan ünlü mağazanın kapanması, yıllardır süren zorlukların ve son dönemdeki başarısız satın alma tekliflerinin ardından geldi.",
+    "category": "Dünya",
+    "source": "BBC World",
+    "date": "Sun, 27 Dec 2026 16:09:39 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss"
+  },
+  {
+    "id": "8880fb5bb84c608d",
+    "title": "Yetkililer, Riyad'da düşürülen Husi füzesinin parçalarının iki kadını öldürdüğünü söylüyor",
+    "summary": "Ölümler, Ekim ayından bu yana İran destekli asi grupla yaşanan çatışmaların Suudi başkentinde yol açtığı ilk ölümler.",
+    "content": "Ölümler, Ekim ayından bu yana İran destekli asi grupla yaşanan çatışmaların Suudi başkentinde yol açtığı ilk ölümler.",
+    "category": "Dünya",
+    "source": "BBC World",
+    "date": "Sun, 27 Dec 2026 12:01:12 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss"
+  },
+  {
     "id": "e77ae98fdbb2d726",
     "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
     "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
@@ -68,285 +298,5 @@
     "source": "BBC Tech",
     "date": "Wed, 23 Dec 2026 00:01:37 GMT",
     "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "82c387206d66955c",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Teknoloji",
-    "source": "BBC Tech",
-    "date": "Tue, 22 Dec 2026 17:21:29 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "1ee8a40be62e93a3",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Teknoloji",
-    "source": "BBC Tech",
-    "date": "Tue, 22 Dec 2026 11:56:42 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c6zxxg4n80wvo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "6f2887a4f2cd3099",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Teknoloji",
-    "source": "BBC Tech",
-    "date": "Tue, 22 Dec 2026 02:55:57 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "928f8d016bb9a1dc",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Teknoloji",
-    "source": "BBC Tech",
-    "date": "Mon, 21 Dec 2026 22:46:57 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "09c4cc50f81e32f0",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Teknoloji",
-    "source": "BBC Tech",
-    "date": "Mon, 21 Dec 2026 20:46:23 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cwm22n3r0575o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "57fca2457ea4dd02",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Sun, 27 Dec 2026 17:48:06 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "414174bafa29bf92",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Sun, 27 Dec 2026 13:34:38 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "897cea68158325cf",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Sun, 27 Dec 2026 06:38:24 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cvlyjy0g99jxo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "0eff542b6de3c4b3",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Sat, 26 Dec 2026 15:12:08 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "a48580f17b76cae6",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Fri, 25 Dec 2026 09:14:22 GMT",
-    "url": "https://www.bbc.co.uk/news/videos/cmrlln9283p4o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "cdcd9a4785d07cc9",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Fri, 25 Dec 2026 01:21:15 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "e7f87889f2d3750f",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Thu, 24 Dec 2026 23:14:26 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "161724bafddc1832",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Thu, 24 Dec 2026 22:02:12 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c96228krg7leo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "340f7f4854187482",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Thu, 24 Dec 2026 21:34:42 GMT",
-    "url": "https://www.bbc.co.uk/news/videos/cm5yyx78dqego?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "cde5386e459e2c96",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Thu, 24 Dec 2026 20:54:43 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c6999rjzyrnlo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "c30d2954f51fea7c",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Thu, 24 Dec 2026 18:33:42 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c64ggv8gkwxzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "5baa06b7cf4a240b",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Bilim",
-    "source": "BBC Science",
-    "date": "Thu, 24 Dec 2026 14:53:43 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "2cd58dc31f52f8f7",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sun, 27 Dec 2026 17:51:10 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "05cb6996691ef95b",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sun, 27 Dec 2026 08:33:11 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "bed89f3e3a3d7885",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sun, 27 Dec 2026 18:18:37 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "0109c1312c10ae76",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sun, 27 Dec 2026 15:37:15 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "09af11592f98bb8c",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sun, 27 Dec 2026 09:13:58 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "5f77b2ad17072699",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sun, 27 Dec 2026 16:09:39 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "208a36a3207d90c8",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sun, 27 Dec 2026 12:01:12 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "44aef3ce55d75c72",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sun, 27 Dec 2026 09:18:03 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "9b4d7ad7995360cd",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sat, 26 Dec 2026 20:45:16 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "86653237a76c4241",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sat, 26 Dec 2026 19:03:59 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "1dec0296049b88c6",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Dünya",
-    "source": "BBC World",
-    "date": "Sat, 26 Dec 2026 16:48:08 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss"
   }
 ]
