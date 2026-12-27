@@ -1,5 +1,15 @@
 [
   {
+    "id": "2c0c2f1c1cbdefd0",
+    "title": "Sırbistan'da yeni cumhurbaşkanı seçimi için anketler Vučić'in devrilmesinden haftalar sonra kapandı",
+    "summary": "Kampanya, bu ayın başlarında 20 kişinin öldüğü ve 1.800 kişinin yaralandığı bir fabrika patlamasının gölgesinde kaldı.",
+    "content": "Kampanya, bu ayın başlarında 20 kişinin öldüğü ve 1.800 kişinin yaralandığı bir fabrika patlamasının gölgesinde kaldı.",
+    "category": "Dünya",
+    "source": "BBC World",
+    "date": "Sun, 27 Dec 2026 20:01:39 GMT",
+    "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss"
+  },
+  {
     "id": "50d82d78e26b7c33",
     "title": "Yapay zekâ tarafından yok edilmekten korkan Alman seslendirme sanatçıları",
     "summary": "Yüzlerce dublaj sanatçısı, aylardır kendilerinin yapay zekâyla değiştirilebileceğinden korktukları bir sözleşmeye itiraz ediyor.",
@@ -288,15 +298,5 @@
     "source": "BBC Tech",
     "date": "Wed, 23 Dec 2026 09:57:01 GMT",
     "url": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss"
-  },
-  {
-    "id": "450e352a93d2ec32",
-    "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "content": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT",
-    "category": "Teknoloji",
-    "source": "BBC Tech",
-    "date": "Wed, 23 Dec 2026 00:01:37 GMT",
-    "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss"
   }
 ]
