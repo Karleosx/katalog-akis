@@ -1,30 +1,37 @@
 name: Otomatik Haber Akisi
 
 on:
-  schedule:
-    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update:
+  guncelle:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Depoyu cek
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python bot.py
+
+      - name: Haberleri cek ve cevir
+        run: python bot.py
+
+      - name: Arayuzu ve index.html dosyasini olustur
+        run: python site_olustur.py
+
       - name: Degisiklikleri kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html haberler.json seen_ids.json x_taslaklar.txt 2>/dev/null || git add index.html
+          git add -A
           if git diff --staged --quiet; then
-            echo "Yeni haber yok"
+            echo "Degisiklik yok"
           else
-            git commit -m "chore: otomatik haber akisi guncellendi"
+            git commit -m "Otomatik haber ve arayuz guncellemesi"
             git push
           fi
