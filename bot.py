@@ -3,6 +3,7 @@ import html
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -15,20 +16,24 @@ FEEDS = [
     ("Gündem", "Anadolu Ajansı", "https://www.aa.com.tr/tr/rss/default?cat=guncel"),
 ]
 
-MAX_ITEMS = 40
-MAX_PER_FEED = 12
+MAX_ITEMS = 30
+MAX_PER_FEED = 8
+CEVIRI_ZORUNLU = True  # True: Türkçeye çevrilemeyen yabancı haberi listeye alma
 
 EMOJI_PATTERN = re.compile(
     "["
     "\U0001F300-\U0001FAFF"
+    "\U0001F1E6-\U0001F1FF"
     "\U00002700-\U000027BF"
     "\U00002600-\U000026FF"
     "\uFE0F"
+    "\u200D"
     "]+",
     flags=re.UNICODE,
 )
 
 TURKISH_CHARS = set("çğıöşüÇĞİÖŞÜ")
+CEVIRI_CACHE = {}
 
 
 def temizle_metin(metin: str) -> str:
@@ -41,30 +46,81 @@ def temizle_metin(metin: str) -> str:
     return metin
 
 
+def normalize_baslik_key(baslik: str) -> str:
+    s = temizle_metin(baslik).lower()
+    return re.sub(r"[^a-z0-9çğıöşü]+", "", s)
+
+
 def turkce_gibi_mi(metin: str) -> bool:
     if not metin:
         return True
     tr_sayisi = sum(1 for ch in metin if ch in TURKISH_CHARS)
-    return tr_sayisi >= 3
+    # İngilizce kelimeler ağırlıklıysa False döndür
+    en_stop = sum(
+        1
+        for w in re.findall(r"\b[a-zA-Z]{2,}\b", metin.lower())
+        if w in {"the", "and", "for", "with", "from", "that", "this", "after", "says", "new", "in", "of", "to"}
+    )
+    if tr_sayisi == 0 and en_stop >= 2:
+        return False
+    return tr_sayisi >= 2
 
 
-def turkceye_cevir(metin: str, kaynak_dil: str = "auto") -> str:
+def http_get_json(url: str, timeout: int = 10):
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json,text/plain,*/*",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="replace"))
+
+
+def turkceye_cevir(metin: str) -> tuple[str, bool]:
+    """(cevrilmis_metin, basarili_mi) döndürür."""
     metin = temizle_metin(metin)
-    if not metin or turkce_gibi_mi(metin):
-        return metin
-    q = urllib.parse.quote(metin[:480])
-    url = f"https://api.mymemory.translated.net/get?q={q}&langpair={kaynak_dil}|tr"
+    if not metin:
+        return "", True
+    if turkce_gibi_mi(metin):
+        return metin, True
+
+    if metin in CEVIRI_CACHE:
+        return CEVIRI_CACHE[metin]
+
+    parca = metin[:450]
+
+    # 1. Deneme: Google Translate gtx
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            veri = json.loads(resp.read().decode("utf-8"))
-            ceviri = veri.get("responseData", {}).get("translatedText", "")
+        q = urllib.parse.quote(parca)
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=tr&dt=t&q={q}"
+        data = http_get_json(url, timeout=10)
+        if isinstance(data, list) and data and isinstance(data[0], list):
+            ceviri = "".join(seg[0] for seg in data[0] if seg and seg[0])
             ceviri = temizle_metin(ceviri)
-            if ceviri and "MYMEMORY WARNING" not in ceviri.upper():
-                return ceviri
+            if ceviri and ceviri.lower() != parca.lower():
+                CEVIRI_CACHE[metin] = (ceviri, True)
+                time.sleep(0.25)
+                return ceviri, True
     except Exception:
         pass
-    return metin
+
+    # 2. Deneme: MyMemory
+    try:
+        q = urllib.parse.quote(parca)
+        url = f"https://api.mymemory.translated.net/get?q={q}&langpair=en|tr"
+        veri = http_get_json(url, timeout=10)
+        ceviri = temizle_metin(veri.get("responseData", {}).get("translatedText", ""))
+        if ceviri and "MYMEMORY WARNING" not in ceviri.upper() and ceviri.lower() != parca.lower():
+            CEVIRI_CACHE[metin] = (ceviri, True)
+            time.sleep(0.35)
+            return ceviri, True
+    except Exception:
+        pass
+
+    CEVIRI_CACHE[metin] = (metin, False)
+    return metin, False
 
 
 def json_oku(path: str, default):
@@ -93,7 +149,11 @@ def rss_cek(kategori: str, kaynak: str, url: str) -> list[dict]:
     if not items:
         items = root.findall(".//{http://www.w3.org/2005/Atom}entry")
 
-    for node in items[:MAX_PER_FEED]:
+    gordugum_feed_baslik = set()
+    for node in items:
+        if len(kayitlar) >= MAX_PER_FEED:
+            break
+
         def bul(tag: str) -> str:
             el = node.find(tag)
             if el is None:
@@ -101,6 +161,14 @@ def rss_cek(kategori: str, kaynak: str, url: str) -> list[dict]:
             return (el.text or "") if el is not None else ""
 
         baslik_ham = temizle_metin(bul("title"))
+        if not baslik_ham:
+            continue
+
+        b_key = normalize_baslik_key(baslik_ham)
+        if not b_key or b_key in gordugum_feed_baslik:
+            continue
+        gordugum_feed_baslik.add(b_key)
+
         link = temizle_metin(bul("link"))
         if not link:
             link_el = node.find("{http://www.w3.org/2005/Atom}link")
@@ -110,12 +178,12 @@ def rss_cek(kategori: str, kaynak: str, url: str) -> list[dict]:
         ozet_ham = temizle_metin(bul("description") or bul("summary"))
         tarih_ham = temizle_metin(bul("pubDate") or bul("updated"))
 
-        if not baslik_ham:
+        baslik, baslik_ok = turkceye_cevir(baslik_ham)
+        if CEVIRI_ZORUNLU and not baslik_ok:
             continue
 
-        item_id = hashlib.sha1(f"{link}|{baslik_ham}".encode("utf-8")).hexdigest()[:16]
-        baslik = turkceye_cevir(baslik_ham)
-        ozet = turkceye_cevir(ozet_ham[:320]) if ozet_ham else ""
+        ozet, _ = turkceye_cevir(ozet_ham[:320]) if ozet_ham else ("", True)
+        item_id = hashlib.sha1(f"{link}|{b_key}".encode("utf-8")).hexdigest()[:16]
 
         kayitlar.append(
             {
@@ -135,14 +203,18 @@ def rss_cek(kategori: str, kaynak: str, url: str) -> list[dict]:
 def main() -> None:
     mevcut = json_oku("haberler.json", [])
     seen = set(str(x) for x in json_oku("seen_ids.json", []))
+    mevcut_basliklar = {normalize_baslik_key(k.get("title", "")) for k in mevcut}
 
     yeni_kayitlar = []
     for kategori, kaynak, url in FEEDS:
         gelen = rss_cek(kategori, kaynak, url)
         for item in gelen:
-            if item["id"] in seen:
+            b_key = normalize_baslik_key(item["title"])
+            if item["id"] in seen or (b_key and b_key in mevcut_basliklar):
                 continue
             seen.add(item["id"])
+            if b_key:
+                mevcut_basliklar.add(b_key)
             yeni_kayitlar.append(item)
 
     birlesik = (yeni_kayitlar + mevcut)[:MAX_ITEMS]
