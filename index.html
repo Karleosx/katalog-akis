@@ -1,380 +1,1877 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog Akış</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog Akis</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --panel: #171a21;
-      --panel-2: #1f2430;
-      --text: #eef1f6;
-      --muted: #9aa4b2;
-      --accent: #4f8cff;
-      --danger: #e05260;
-      --border: #2a3040;
+      --bg: #0b0e14; --surface: #121722; --card: #161c2a; --card-elev: #1e2638;
+      --text: #f1f5f9; --body: #cbd5e1; --muted: #94a3b8; --accent: #38bdf8;
+      --border: rgba(148, 163, 184, 0.16); --font-scale: 1;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(900px 420px at 50% -120px, rgba(56, 189, 248, 0.14), transparent 70%), var(--bg);
+      color: var(--text); line-height: 1.72; padding-bottom: 86px; -webkit-tap-highlight-color: transparent;
     }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 17, 21, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-    }
-    .top-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-    h1 { font-size: 1.05rem; margin: 0; }
-    .controls {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .meta { font-size: 0.8rem; color: var(--muted); }
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-    .btn.active { border-color: var(--accent); color: var(--accent); }
-    .btn.danger { border-color: rgba(224,82,96,0.5); color: #ff8a95; }
-    input[type="search"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-    nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-top: 10px;
-      scrollbar-width: none;
-    }
-    nav::-webkit-scrollbar { display: none; }
-    .nav-btn {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .nav-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    main {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 14px;
-      display: grid;
-      gap: 12px;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
-    }
-    .card:hover { border-color: var(--accent); }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .card h2 { margin: 0 0 6px; font-size: 1rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-    .card-actions {
-      margin-top: 10px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 760px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--panel-2);
-      border-top-left-radius: 18px;
-      border-top-right-radius: 18px;
-      border: 1px solid var(--border);
-      padding: 18px;
-    }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-    .source-link {
-      display: inline-block;
-      margin-top: 14px;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 36px 12px;
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-    }
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(11, 14, 20, 0.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); padding: 12px 16px 10px; transition: transform 0.24s ease, opacity 0.24s ease; }
+    .topbar.hidden-scroll { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .topbar-inner, .container, .brief-wrap, .add-wrap { max-width: 740px; margin: 0 auto; }
+    .brand-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .brand { margin: 0; font-size: 1.24rem; font-weight: 800; background: linear-gradient(90deg, #f8fafc, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; user-select: none; }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ghost-btn { border: 1px solid var(--border); background: var(--surface); color: var(--body); border-radius: 9px; padding: 4px 9px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .ghost-btn.active { border-color: var(--accent); color: var(--accent); }
+    #adminBtn { display: none; }
+    body.owner-device #adminBtn { display: inline-flex; align-items: center; }
+    .search-wrap { display: none; margin-bottom: 8px; }
+    .search-wrap.open { display: block; }
+    .search { width: 100%; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.98rem; outline: none; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 2px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--body); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .tab.active { background: rgba(56, 189, 248, 0.22); border-color: rgba(56, 189, 248, 0.65); color: #fff; }
+    .brief-wrap { padding: 14px 16px 0; }
+    .brief-box { background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(22, 28, 42, 0.96)); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 18px; padding: 14px 16px; }
+    .brief-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .brief-headline { margin: 0 0 10px 0; font-size: calc(0.92rem * var(--font-scale)); color: var(--muted); font-weight: 600; }
+    .brief-list { display: grid; gap: 8px; }
+    .brief-row { text-align: left; width: 100%; border: 1px solid var(--border); background: rgba(11, 14, 20, 0.55); border-radius: 12px; padding: 10px 12px; cursor: pointer; display: grid; gap: 3px; }
+    .brief-cat { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
+    .brief-row-title { font-size: calc(0.96rem * var(--font-scale)); color: var(--text); font-weight: 700; }
+    .brief-row-sub { font-size: calc(0.86rem * var(--font-scale)); color: var(--muted); line-height: 1.45; }
+    .add-wrap { display: none; padding: 14px 16px 0; }
+    body.is-admin .add-wrap.open { display: block; }
+    .add-box { background: var(--card); border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 18px; padding: 16px; }
+    .add-grid { display: grid; gap: 10px; }
+    .add-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .add-box input, .add-box select, .add-box textarea { width: 100%; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 10px 12px; font-size: 0.94rem; }
+    .add-box textarea { min-height: 76px; resize: vertical; }
+    .dock-player { display: none; max-width: 740px; margin: 14px auto 0; padding: 0 16px; }
+    .dock-player.open { display: block; }
+    .dock-inner { background: #101624; border: 1px solid rgba(56, 189, 248, 0.45); border-radius: 20px; overflow: hidden; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+    .dock-stage { background: #05070c; aspect-ratio: 16 / 9; max-height: 300px; width: 100%; }
+    .dock-stage video, .dock-stage iframe, .dock-stage img { width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
+    .dock-body { padding: 14px 16px 16px; }
+    .dock-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .dock-actions { display: flex; align-items: center; gap: 6px; }
+    .nav-arrow, .close-btn { border: 1px solid var(--border); background: var(--card-elev); color: var(--text); border-radius: 8px; height: 30px; padding: 0 9px; cursor: pointer; font-size: 0.85rem; }
+    .nav-arrow:disabled { opacity: 0.35; cursor: default; }
+    .dock-title { margin: 0 0 8px 0; font-size: calc(1.16rem * var(--font-scale)); line-height: 1.35; }
+    .dock-summary { margin: 0 0 10px 0; color: var(--body); font-size: calc(1rem * var(--font-scale)); }
+    .dock-full { margin: 0 0 12px 0; color: var(--text); font-size: calc(0.98rem * var(--font-scale)); white-space: pre-line; background: rgba(11, 14, 20, 0.45); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .container { padding: 14px 16px 24px; display: grid; gap: 14px; }
+    body.brief-only #feed, body.brief-only .tabs { display: none; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; }
+    .card.alert-card { border-color: rgba(245, 158, 11, 0.45); }
+    .card.playing-hidden { display: none !important; }
+    .card.is-hidden { display: none !important; }
+    .card.is-read { opacity: 0.66; }
+    .read-mark { display: none; font-size: 0.72rem; font-weight: 700; color: #a7f3d0; background: rgba(16, 185, 129, 0.16); padding: 2px 8px; border-radius: 999px; }
+    .card.is-read .read-mark { display: inline-block; }
+    .meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+    .meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+    .meta-actions { display: flex; gap: 5px; flex-shrink: 0; }
+    .cat-badge, .read-pill, .alert-pill { font-size: 0.73rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+    .cat-badge { background: rgba(56, 189, 248, 0.16); color: #e0f2fe; }
+    .read-pill { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+    .alert-pill { background: rgba(245, 158, 11, 0.18); color: #fde68a; }
+    .source { font-size: 0.78rem; color: var(--muted); }
+    .save-btn, .hide-btn { border: 1px solid var(--border); background: var(--card-elev); color: var(--text); border-radius: 10px; padding: 5px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .save-btn.saved { border-color: var(--accent); color: var(--accent); }
+    .hide-btn { color: #fca5a5; }
+    .media-box { position: relative; border-radius: 15px; overflow: hidden; margin-bottom: 12px; background: #0d121c; aspect-ratio: 16 / 9; cursor: pointer; }
+    .media-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.65), transparent 50%); display: flex; align-items: flex-end; padding: 12px; opacity: 0; transition: opacity 0.2s ease; }
+    .media-box:hover .media-overlay, .media-overlay.always { opacity: 1; }
+    .media-overlay span { background: rgba(11, 14, 20, 0.82); border: 1px solid rgba(255,255,255,0.2); padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+    .title { margin: 0 0 8px 0; font-size: calc(1.18rem * var(--font-scale)); line-height: 1.35; cursor: pointer; }
+    .summary { margin: 0; color: var(--body); font-size: calc(1rem * var(--font-scale)); }
+    .full-body { margin-bottom: 12px; color: var(--text); font-size: calc(0.98rem * var(--font-scale)); white-space: pre-line; }
+    mark.kw { background: rgba(245, 158, 11, 0.24); color: #fef3c7; padding: 0 3px; border-radius: 4px; }
+    .details { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .details.open { display: block; }
+    .bullets { margin: 0 0 12px 0; padding-left: 18px; font-size: calc(0.96rem * var(--font-scale)); }
+    .bullets li { margin-bottom: 6px; }
+    .admin-only { display: none; }
+    body.is-admin .admin-only { display: block; }
+    .x-box { background: var(--card-elev); border: 1px dashed rgba(56, 189, 248, 0.45); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+    .x-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .x-label { font-size: 0.72rem; color: var(--accent); font-weight: 700; }
+    .mini-copy { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 7px; padding: 3px 9px; font-size: 0.76rem; cursor: pointer; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; }
+    .time { font-size: 0.8rem; color: var(--muted); }
+    .source-link { color: var(--accent); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
+    .play-btn, .more-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .play-btn { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4); }
+    .empty { text-align: center; color: var(--muted); padding: 36px 16px; background: var(--card); border-radius: 20px; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(11, 14, 20, 0.95); backdrop-filter: blur(14px); border-top: 1px solid var(--border); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+    .bottom-inner { max-width: 740px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    body.is-admin .bottom-inner { grid-template-columns: repeat(5, 1fr); }
+    .nav-item { border: 0; background: transparent; color: var(--muted); border-radius: 12px; padding: 6px 4px; font-size: 0.74rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-item.active { color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    #navAdd { display: none; }
+    body.is-admin #navAdd { display: flex; }
+    .nav-icon { font-size: 1.05rem; line-height: 1; }
+    .toast { position: fixed; left: 50%; bottom: 78px; transform: translateX(-50%) translateY(80px); background: var(--accent); color: #061018; padding: 9px 16px; border-radius: 999px; font-weight: 700; opacity: 0; transition: all 0.22s ease; z-index: 60; max-width: 92vw; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="top-row">
-      <h1>Katalog Akış</h1>
-      <div class="controls">
-        <span class="meta" id="countLabel">Yükleniyor...</span>
-        <button class="btn active" id="manageBtn" type="button">Silme Açık</button>
-        <button class="btn danger" id="restoreBtn" type="button">Gizlenenleri Geri Al (0)</button>
-      </div>
-    </div>
-    <input id="searchInput" type="search" placeholder="Başlık, özet veya kaynak ara..." autocomplete="off" />
-    <nav id="categoryNav" aria-label="Kategoriler"></nav>
-  </header>
-
-  <main id="feed"></main>
-
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <span class="meta" id="modalMeta"></span>
-        <div style="display:flex;gap:8px;">
-          <button class="btn danger" id="modalDeleteBtn" type="button">Haberi Sil</button>
-          <button class="btn" id="closeModal" type="button">Kapat</button>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <h1 class="brand" id="brandTitle" onclick="handleBrandTap()">Katalog Akis</h1>
+        <div class="top-actions">
+          <button class="ghost-btn" type="button" onclick="stepFont(-0.08)">A-</button>
+          <button class="ghost-btn" type="button" onclick="stepFont(0.08)">A+</button>
+          <button class="ghost-btn" id="undoHideBtn" type="button" onclick="undoHiddenCards()">Gizlenenleri Geri Al (0)</button>
+          <button class="ghost-btn" id="adminBtn" type="button" onclick="toggleAdmin()">Admin</button>
         </div>
       </div>
-      <h2 id="modalTitle" style="margin:0 0 10px;font-size:1.15rem;"></h2>
-      <div id="modalBody" style="white-space:pre-line;color:#dce2ec;"></div>
-      <a class="source-link" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Kaynağa git</a>
+      <div class="search-wrap" id="searchWrap">
+        <input id="search" class="search" type="search" placeholder="Haberlerde ara..." oninput="applyFilters()">
+      </div>
+      <div class="tabs" id="tabs"><button class="tab active" type="button" data-cat="all" onclick="selectCategory(this)">Tümü <span class="cnt">30</span></button><button class="tab" type="button" data-cat="dünya" onclick="selectCategory(this)">Dünya <span class="cnt">7</span></button><button class="tab" type="button" data-cat="teknoloji" onclick="selectCategory(this)">Teknoloji <span class="cnt">15</span></button><button class="tab" type="button" data-cat="bilim" onclick="selectCategory(this)">Bilim <span class="cnt">8</span></button></div>
     </div>
-  </div>
+  </header>
+
+  <section class="brief-wrap" id="briefSection">
+    <div class="brief-box">
+      <div class="brief-head">
+        <span>GÜNÜN ÖZETİ</span>
+        <span>Son: 27.12 19:58</span>
+      </div>
+      <p class="brief-headline admin-only">Son akış 30 kayıt • Öne çıkanlar: Teknoloji (15), Bilim (8), Dünya (7)</p>
+      <div class="brief-list">
+        <button class="brief-row" type="button" onclick="openInPlayer(0)">
+          <span class="brief-cat">Teknoloji</span>
+          <span class="brief-row-title">Yapay zekâ tarafından yok edilmekten korkan Alman seslendirme sanatçıları</span>
+          <span class="brief-row-sub">Yüzlerce dublaj sanatçısı, aylardır kendilerinin yapay zekâyla değiştirilebileceğinden korktukları bir sözleşmeye itiraz ediyor.</span>
+        </button>
+        
+        <button class="brief-row" type="button" onclick="openInPlayer(1)">
+          <span class="brief-cat">Teknoloji</span>
+          <span class="brief-row-title">Çin, ABD&#x27;nin çip yasası nedeniyle küresel ekonomik kaosa dair uyarıda bulundu</span>
+          <span class="brief-row-sub">Trump, söz konusu yasanın &quot;büyük olasılıkla geniş çaplı bir ticaret savaşına ve daha kötüsüne yol açacağını&quot; kabul etti.</span>
+        </button>
+        
+        <button class="brief-row" type="button" onclick="openInPlayer(2)">
+          <span class="brief-cat">Teknoloji</span>
+          <span class="brief-row-title">Meta&#x27;nın akıllı gözlüklerinin satışına Hollanda&#x27;da yasak geldi</span>
+          <span class="brief-row-sub">Meta, kararın ürünlerine ve gizlilik korumalarına ilişkin &quot;yanlış bir değerlendirmeye&quot; dayandığını belirterek karara itiraz edeceğ...</span>
+        </button>
+        
+        <button class="brief-row" type="button" onclick="openInPlayer(3)">
+          <span class="brief-cat">Teknoloji</span>
+          <span class="brief-row-title">Musk&#x27;ın SpaceX şirketi, Ukrayna&#x27;da dronlarla yapılan savaş nedeniyle uydu hızlarını azalttığını söylüyor</span>
+          <span class="brief-row-sub">Şirket yaptığı açıklamada, Ukrayna&#x27;nın &quot;kapsamlı&quot; yetkisiz drone faaliyetinde bulunduğunu iddia ederek kararını gerekçelendirdi.</span>
+        </button>
+        
+        <button class="brief-row" type="button" onclick="openInPlayer(4)">
+          <span class="brief-cat">Teknoloji</span>
+          <span class="brief-row-title">Rapora göre Anthropic&#x27;in dahili yapay zekâ ajanları güvenlik kontrollerini atlatabilir</span>
+          <span class="brief-row-sub">Bağımsız araştırmacılar, bu güvenlik açığının teorik olduğunu ancak harekete geçilmesi hâlinde gelecekteki potansiyel &quot;felaket&quot; ni...</span>
+        </button>
+        </div>
+    </div>
+  </section>
+
+  <section class="add-wrap" id="addSection">
+    <div class="add-box">
+      <div class="dock-head">
+        <strong>Haber Ekle</strong>
+        <button class="close-btn" type="button" onclick="closeAddForm()">Kapat</button>
+      </div>
+      <div class="add-grid">
+        <div class="add-row2">
+          <select id="nCat"><option value="Gündem">Gündem</option><option value="Dünya">Dünya</option><option value="Ekonomi">Ekonomi</option><option value="Teknoloji">Teknoloji</option><option value="Bilim">Bilim</option><option value="Spor">Spor</option><option value="Kültür">Kültür</option></select>
+          <input id="nSource" type="text" placeholder="Kaynak (Örn: Özel Not)">
+        </div>
+        <input id="nTitle" type="text" placeholder="Haber başlığı">
+        <textarea id="nSummary" placeholder="Kısa özet"></textarea>
+        <textarea id="nFull" placeholder="Tam metin / detay (isteğe bağlı)"></textarea>
+        <textarea id="nBullets" placeholder="Önemli maddeler (her satır 1 madde)"></textarea>
+        <textarea id="nTweet" placeholder="X taslağı (isteğe bağlı)"></textarea>
+        <div class="add-row2">
+          <input id="nUrl" type="url" placeholder="Kaynak linki (https://...)">
+          <input id="nImg" type="url" placeholder="Görsel URL (https://...)">
+        </div>
+        <div class="add-row2">
+          <button class="play-btn" type="button" onclick="addLocalNews()">Yayına Gönder</button>
+          <button class="more-btn" type="button" onclick="downloadCustomJson()">JSON İndir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dock-player" id="dockPlayer">
+    <div class="dock-inner">
+      <div class="dock-stage" id="dockStage"></div>
+      <div class="dock-body">
+        <div class="dock-head">
+          <span class="cat-badge" id="dockCat"></span>
+          <div class="dock-actions">
+            <button class="nav-arrow" id="prevBtn" type="button" onclick="stepPlayer(-1)" aria-label="Önceki haber">←</button>
+            <button class="nav-arrow" id="nextBtn" type="button" onclick="stepPlayer(1)" aria-label="Sonraki haber">→</button>
+            <button class="close-btn" type="button" onclick="closePlayer()">Kapat</button>
+          </div>
+        </div>
+        <h3 class="dock-title" id="dockTitle"></h3>
+        <p class="dock-summary" id="dockSummary"></p>
+        <div class="dock-full" id="dockFull"></div>
+        <ul class="bullets" id="dockBullets"></ul>
+        <div class="admin-only x-box">
+          <div class="x-head">
+            <span class="x-label">Admin • X Taslağı</span>
+            <button class="mini-copy" type="button" onclick="copyTweet(activeIdx)">Kopyala</button>
+          </div>
+          <p id="dockTweet"></p>
+        </div>
+        <div class="card-footer">
+          <span class="time" id="dockTime"></span>
+          <a class="source-link" id="dockLink" href="#" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="feed">
+        <article class="card" id="card-0" data-id="50d82d78e26b7c33" data-cat="teknoloji" data-search="teknoloji yapay zekâ tarafından yok edilmekten korkan alman seslendirme sanatçıları yüzlerce dublaj sanatçısı, aylardır kendilerinin yapay zekâyla değiştirilebileceğinden korktukları bir sözleşmeye itiraz ediyor. yüzlerce dublaj sanatçısı, aylardır kendilerinin yapay zekâyla değiştirilebileceğinden korktukları bir sözleşmeye itiraz ediyor. bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-0" type="button" onclick="toggleSave('50d82d78e26b7c33', 0)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('50d82d78e26b7c33')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(0)">Yapay zekâ tarafından yok edilmekten korkan Alman seslendirme sanatçıları</h2>
+          <p class="summary">Yüzlerce dublaj sanatçısı, aylardır kendilerinin yapay zekâyla değiştirilebileceğinden korktukları bir sözleşmeye itiraz ediyor.</p>
+          <div class="details" id="details-0">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(0)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(0)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(0, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-1" data-id="2c648975365512ae" data-cat="teknoloji" data-search="teknoloji çin, abd&#x27;nin çip yasası nedeniyle küresel ekonomik kaosa dair uyarıda bulundu trump, söz konusu yasanın &quot;büyük olasılıkla geniş çaplı bir ticaret savaşına ve daha kötüsüne yol açacağını&quot; kabul etti. trump, söz konusu yasanın &quot;büyük olasılıkla geniş çaplı bir ticaret savaşına ve daha kötüsüne yol açacağını&quot; kabul etti. bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-1" type="button" onclick="toggleSave('2c648975365512ae', 1)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('2c648975365512ae')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(1)">Çin, ABD&#x27;nin çip yasası nedeniyle küresel ekonomik kaosa dair uyarıda bulundu</h2>
+          <p class="summary">Trump, söz konusu yasanın &quot;büyük olasılıkla geniş çaplı bir ticaret savaşına ve daha kötüsüne yol açacağını&quot; kabul etti.</p>
+          <div class="details" id="details-1">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(1)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(1)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(1, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-2" data-id="d12e0183967dc997" data-cat="teknoloji" data-search="teknoloji meta&#x27;nın akıllı gözlüklerinin satışına hollanda&#x27;da yasak geldi meta, kararın ürünlerine ve gizlilik korumalarına ilişkin &quot;yanlış bir değerlendirmeye&quot; dayandığını belirterek karara itiraz edeceğini söyledi. meta, kararın ürünlerine ve gizlilik korumalarına ilişkin &quot;yanlış bir değerlendirmeye&quot; dayandığını belirterek karara itiraz edeceğini söyledi. bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-2" type="button" onclick="toggleSave('d12e0183967dc997', 2)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('d12e0183967dc997')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(2)">Meta&#x27;nın akıllı gözlüklerinin satışına Hollanda&#x27;da yasak geldi</h2>
+          <p class="summary">Meta, kararın ürünlerine ve gizlilik korumalarına ilişkin &quot;yanlış bir değerlendirmeye&quot; dayandığını belirterek karara itiraz edeceğini söyledi.</p>
+          <div class="details" id="details-2">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(2)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(2)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(2, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card alert-card" id="card-3" data-id="18df6173c7a08ca4" data-cat="teknoloji" data-search="teknoloji musk&#x27;ın spacex şirketi, ukrayna&#x27;da dronlarla yapılan savaş nedeniyle uydu hızlarını azalttığını söylüyor şirket yaptığı açıklamada, ukrayna&#x27;nın &quot;kapsamlı&quot; yetkisiz drone faaliyetinde bulunduğunu iddia ederek kararını gerekçelendirdi. şirket yaptığı açıklamada, ukrayna&#x27;nın &quot;kapsamlı&quot; yetkisiz drone faaliyetinde bulunduğunu iddia ederek kararını gerekçelendirdi. bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              <span class="alert-pill">Savaş</span>
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-3" type="button" onclick="toggleSave('18df6173c7a08ca4', 3)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('18df6173c7a08ca4')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(3)">Musk&#x27;ın SpaceX şirketi, Ukrayna&#x27;da dronlarla yapılan <mark class="kw">savaş</mark> nedeniyle uydu hızlarını azalttığını söylüyor</h2>
+          <p class="summary">Şirket yaptığı açıklamada, Ukrayna&#x27;nın &quot;kapsamlı&quot; yetkisiz drone faaliyetinde bulunduğunu iddia ederek kararını gerekçelendirdi.</p>
+          <div class="details" id="details-3">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(3)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(3)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(3, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-4" data-id="5afc5fbf4a5f9028" data-cat="teknoloji" data-search="teknoloji rapora göre anthropic&#x27;in dahili yapay zekâ ajanları güvenlik kontrollerini atlatabilir bağımsız araştırmacılar, bu güvenlik açığının teorik olduğunu ancak harekete geçilmesi hâlinde gelecekteki potansiyel &quot;felaket&quot; niteliğindeki yapay zekâ risklerini artırabileceğini söylüyor. bağımsız araştırmacılar, bu güvenlik açığının teorik olduğunu ancak harekete geçilmesi hâlinde gelecekteki potansiyel &quot;felaket&quot; niteliğindeki yapay zekâ risklerini artırabileceğini söylüyor. bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-4" type="button" onclick="toggleSave('5afc5fbf4a5f9028', 4)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('5afc5fbf4a5f9028')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(4)">Rapora göre Anthropic&#x27;in dahili yapay zekâ ajanları güvenlik kontrollerini atlatabilir</h2>
+          <p class="summary">Bağımsız araştırmacılar, bu güvenlik açığının teorik olduğunu ancak harekete geçilmesi hâlinde gelecekteki potansiyel &quot;felaket&quot; niteliğindeki yapay zekâ risklerini artırabileceğini söylüyor.</p>
+          <div class="details" id="details-4">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(4)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(4)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(4, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-5" data-id="167e03367c7f8f41" data-cat="teknoloji" data-search="teknoloji abd&#x27;nin yeni çip kontrollerinin uygulanması neden neredeyse imkânsız olacak? uzmanlar, mevcut yasal boşlukların ve gümrükle ilgili zorlukların abd&#x27;nin çin&#x27;e yönelik çip satışlarını kısıtlama çabalarını baltalayacağı uyarısında bulunuyor. uzmanlar, mevcut yasal boşlukların ve gümrükle ilgili zorlukların abd&#x27;nin çin&#x27;e yönelik çip satışlarını kısıtlama çabalarını baltalayacağı uyarısında bulunuyor. bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-5" type="button" onclick="toggleSave('167e03367c7f8f41', 5)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('167e03367c7f8f41')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(5)">ABD&#x27;nin yeni çip kontrollerinin uygulanması neden neredeyse imkânsız olacak?</h2>
+          <p class="summary">Uzmanlar, mevcut yasal boşlukların ve gümrükle ilgili zorlukların ABD&#x27;nin Çin&#x27;e yönelik çip satışlarını kısıtlama çabalarını baltalayacağı uyarısında bulunuyor.</p>
+          <div class="details" id="details-5">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(5)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(5)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(5, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-6" data-id="e2555c54773bc536" data-cat="teknoloji" data-search="teknoloji televizyon fiyatları neden enflasyonu geride bırakıyor? çoğu şeyin fiyatı artarken televizyonların fiyat-performans oranı daha iyi hâle geldi. bunun nedeni nedir? çoğu şeyin fiyatı artarken televizyonların fiyat-performans oranı daha iyi hâle geldi. bunun nedeni nedir? bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-6" type="button" onclick="toggleSave('e2555c54773bc536', 6)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('e2555c54773bc536')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(6)">Televizyon fiyatları neden enflasyonu geride bırakıyor?</h2>
+          <p class="summary">Çoğu şeyin fiyatı artarken televizyonların fiyat-performans oranı daha iyi hâle geldi. Bunun nedeni nedir?</p>
+          <div class="details" id="details-6">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(6)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(6)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(6, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-7" data-id="ed032afbb12947fb" data-cat="teknoloji" data-search="teknoloji oyuncuların oturum açamaması ve oyun oynayamamasıyla sonuçlanan büyük xbox kesintisi çözüldü xbox, sorunu araştırdığını ve &quot;her şeyi mümkün olan en kısa sürede normale döndürmek için çalıştığını&quot; söyledi. xbox, sorunu araştırdığını ve &quot;her şeyi mümkün olan en kısa sürede normale döndürmek için çalıştığını&quot; söyledi. bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-7" type="button" onclick="toggleSave('ed032afbb12947fb', 7)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('ed032afbb12947fb')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(7)">Oyuncuların oturum açamaması ve oyun oynayamamasıyla sonuçlanan büyük Xbox kesintisi çözüldü</h2>
+          <p class="summary">Xbox, sorunu araştırdığını ve &quot;her şeyi mümkün olan en kısa sürede normale döndürmek için çalıştığını&quot; söyledi.</p>
+          <div class="details" id="details-7">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(7)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(7)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(7, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-8" data-id="6ae9981b4d6c79b2" data-cat="bilim" data-search="bilim abd&#x27;nin kuzeydoğusu bir başka şiddetli kış fırtınasına hazırlanıyor new york, philadelphia ve washington da dahil olmak üzere büyük şehirler, bölgeyi etkisi altına alması beklenen güçlü bir kuzeydoğu fırtınası öncesinde sel tehlikesi altında bulunuyor. new york, philadelphia ve washington da dahil olmak üzere büyük şehirler, bölgeyi etkisi altına alması beklenen güçlü bir kuzeydoğu fırtınası öncesinde sel tehlikesi altında bulunuyor. bbc science">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Bilim</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Science</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-8" type="button" onclick="toggleSave('6ae9981b4d6c79b2', 8)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('6ae9981b4d6c79b2')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(8)">ABD&#x27;nin kuzeydoğusu bir başka şiddetli kış fırtınasına hazırlanıyor</h2>
+          <p class="summary">New York, Philadelphia ve Washington da dahil olmak üzere büyük şehirler, bölgeyi etkisi altına alması beklenen güçlü bir kuzeydoğu fırtınası öncesinde sel tehlikesi altında bulunuyor.</p>
+          <div class="details" id="details-8">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(8)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(8)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(8, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-9" data-id="e143b2cda0051afa" data-cat="bilim" data-search="bilim bolivya devlet başkanı, el niño&#x27;ya bağlı sıcak hava dalgasının 13 kişiyi öldürdüğünü söyledi başkan rodrigo paz, sıcaklıkların 40 dereceye ulaştığı bu ölümlerden &quot;derin üzüntü&quot; duyduğunu söyledi. başkan rodrigo paz, sıcaklıkların 40 dereceye ulaştığı bu ölümlerden &quot;derin üzüntü&quot; duyduğunu söyledi. bbc science">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Bilim</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Science</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-9" type="button" onclick="toggleSave('e143b2cda0051afa', 9)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('e143b2cda0051afa')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(9)">Bolivya Devlet Başkanı, El Niño&#x27;ya bağlı sıcak hava dalgasının 13 kişiyi öldürdüğünü söyledi</h2>
+          <p class="summary">Başkan Rodrigo Paz, sıcaklıkların 40 dereceye ulaştığı bu ölümlerden &quot;derin üzüntü&quot; duyduğunu söyledi.</p>
+          <div class="details" id="details-9">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(9)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(9)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(9, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-10" data-id="ce7072630739787c" data-cat="bilim" data-search="bilim dijital ekranları bir kenara bırakmak daha mutlu bir hayat sağlayabilir mi? birleşik krallık&#x27;ta birçok yetişkin günde dört saatten fazla zamanını internette geçiriyor. bu zamanı başka bir şey için kullanmalı mıyız? birleşik krallık&#x27;ta birçok yetişkin günde dört saatten fazla zamanını internette geçiriyor. bu zamanı başka bir şey için kullanmalı mıyız? bbc science">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Bilim</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Science</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-10" type="button" onclick="toggleSave('ce7072630739787c', 10)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('ce7072630739787c')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(10)">Dijital ekranları bir kenara bırakmak daha mutlu bir hayat sağlayabilir mi?</h2>
+          <p class="summary">Birleşik Krallık&#x27;ta birçok yetişkin günde dört saatten fazla zamanını internette geçiriyor. Bu zamanı başka bir şey için kullanmalı mıyız?</p>
+          <div class="details" id="details-10">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(10)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cvlyjy0g99jxo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(10)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(10, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-11" data-id="dceaf8cc861ba243" data-cat="bilim" data-search="bilim abd&#x27;deki fırtına tatil seyahatlerini aksatmaya devam ediyor abd&#x27;nin kuzeydoğusu noel&#x27;de en ağır darbeyi aldı ve uçuşlardaki gecikmeler ve iptaller cumartesi sabahına kadar devam etti. abd&#x27;nin kuzeydoğusu noel&#x27;de en ağır darbeyi aldı ve uçuşlardaki gecikmeler ve iptaller cumartesi sabahına kadar devam etti. bbc science">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Bilim</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Science</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-11" type="button" onclick="toggleSave('dceaf8cc861ba243', 11)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('dceaf8cc861ba243')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(11)">ABD&#x27;deki fırtına tatil seyahatlerini aksatmaya devam ediyor</h2>
+          <p class="summary">ABD&#x27;nin kuzeydoğusu Noel&#x27;de en ağır darbeyi aldı ve uçuşlardaki gecikmeler ve iptaller cumartesi sabahına kadar devam etti.</p>
+          <div class="details" id="details-11">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(11)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(11)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(11, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-12" data-id="cd7ef15e348fce83" data-cat="bilim" data-search="bilim noel günü&#x27;nü noel adası&#x27;nda 100 milyon yengeçle geçiriyorum. i̇skoçya&#x27;da yaşayan bir bilim insanı, kırmızı yengeçlerin yıllık göçünü incelemek için noel günü&#x27;nü noel adası&#x27;nda çalışarak geçiriyor. i̇skoçya&#x27;da yaşayan bir bilim insanı, kırmızı yengeçlerin yıllık göçünü incelemek için noel günü&#x27;nü noel adası&#x27;nda çalışarak geçiriyor. bbc science">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Bilim</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Science</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-12" type="button" onclick="toggleSave('cd7ef15e348fce83', 12)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('cd7ef15e348fce83')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(12)">Noel Günü&#x27;nü Noel Adası&#x27;nda 100 milyon yengeçle geçiriyorum.</h2>
+          <p class="summary">İskoçya&#x27;da yaşayan bir bilim insanı, kırmızı yengeçlerin yıllık göçünü incelemek için Noel Günü&#x27;nü Noel Adası&#x27;nda çalışarak geçiriyor.</p>
+          <div class="details" id="details-12">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(12)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/videos/cmrlln9283p4o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(12)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(12, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-13" data-id="7f8dd5aaa80c5204" data-cat="bilim" data-search="bilim noel arifesi fırtınaları abd&#x27;de uçuşlarda kaosa ve sel uyarılarına neden oldu seyahat aksaklıklarının yanı sıra connecticut&#x27;ın bazı bölgeleri de dâhil olmak üzere abd ve kanada&#x27;nın kıyı bölgeleri için sel uyarıları yapıldı. seyahat aksaklıklarının yanı sıra connecticut&#x27;ın bazı bölgeleri de dâhil olmak üzere abd ve kanada&#x27;nın kıyı bölgeleri için sel uyarıları yapıldı. bbc science">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Bilim</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Science</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-13" type="button" onclick="toggleSave('7f8dd5aaa80c5204', 13)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('7f8dd5aaa80c5204')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(13)">Noel arifesi fırtınaları ABD&#x27;de uçuşlarda kaosa ve sel uyarılarına neden oldu</h2>
+          <p class="summary">Seyahat aksaklıklarının yanı sıra Connecticut&#x27;ın bazı bölgeleri de dâhil olmak üzere ABD ve Kanada&#x27;nın kıyı bölgeleri için sel uyarıları yapıldı.</p>
+          <div class="details" id="details-13">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(13)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(13)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(13, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-14" data-id="51a149d87eec93d5" data-cat="bilim" data-search="bilim demokratik kongo cumhuriyeti&#x27;ndeki sellerde kinşasa&#x27;da en az 115 kişi hayatını kaybetti yetkililer, kurbanlardan bazılarının bu hafta boğularak, bazılarının ise elektrik çarpmasıyla veya binaların çökmesi sonucu hayatını kaybettiğini söylüyor. yetkililer, kurbanlardan bazılarının bu hafta boğularak, bazılarının ise elektrik çarpmasıyla veya binaların çökmesi sonucu hayatını kaybettiğini söylüyor. bbc science">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Bilim</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Science</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-14" type="button" onclick="toggleSave('51a149d87eec93d5', 14)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('51a149d87eec93d5')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(14)">Demokratik Kongo Cumhuriyeti&#x27;ndeki sellerde Kinşasa&#x27;da en az 115 kişi hayatını kaybetti</h2>
+          <p class="summary">Yetkililer, kurbanlardan bazılarının bu hafta boğularak, bazılarının ise elektrik çarpmasıyla veya binaların çökmesi sonucu hayatını kaybettiğini söylüyor.</p>
+          <div class="details" id="details-14">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(14)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(14)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(14, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card alert-card" id="card-15" data-id="9ec6d590d0b59339" data-cat="bilim" data-search="bilim noel arifesi&#x27;ndeki uzay yürüyüşü ekibi acil onarım sırasında &quot;tekrarlayan sorunlarla&quot; karşılaştı nasa, uluslararası uzay i̇stasyonu&#x27;nda (uui̇) arızalı bir pompayı değiştirmek için yapılan uzay yürüyüşünün &quot;hassas&quot; bir konektör nedeniyle yarıda kesildiğini açıkladı. nasa, uluslararası uzay i̇stasyonu&#x27;nda (uui̇) arızalı bir pompayı değiştirmek için yapılan uzay yürüyüşünün &quot;hassas&quot; bir konektör nedeniyle yarıda kesildiğini açıkladı. bbc science">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Bilim</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              <span class="alert-pill">Acil</span>
+              <span class="source">BBC Science</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-15" type="button" onclick="toggleSave('9ec6d590d0b59339', 15)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('9ec6d590d0b59339')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(15)">Noel Arifesi&#x27;ndeki uzay yürüyüşü ekibi <mark class="kw">acil</mark> onarım sırasında &quot;tekrarlayan sorunlarla&quot; karşılaştı</h2>
+          <p class="summary">NASA, Uluslararası Uzay İstasyonu&#x27;nda (UUİ) arızalı bir pompayı değiştirmek için yapılan uzay yürüyüşünün &quot;hassas&quot; bir konektör nedeniyle yarıda kesildiğini açıkladı.</p>
+          <div class="details" id="details-15">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(15)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/videos/cm5yyx78dqego?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(15)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(15, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-16" data-id="40c00744f41fdebd" data-cat="dünya" data-search="dünya i̇srail saldırısında öldürülen hizbullah komutanı için cenaze töreni düzenlendi bu, gadi eisenkot&#x27;un bu ayın başlarında başbakan olmasından bu yana i̇srail&#x27;in hizbullah&#x27;a yönelik en önemli saldırısı olarak kayıtlara geçti. bu, gadi eisenkot&#x27;un bu ayın başlarında başbakan olmasından bu yana i̇srail&#x27;in hizbullah&#x27;a yönelik en önemli saldırısı olarak kayıtlara geçti. bbc world">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Dünya</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC World</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-16" type="button" onclick="toggleSave('40c00744f41fdebd', 16)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('40c00744f41fdebd')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(16)">İsrail saldırısında öldürülen Hizbullah komutanı için cenaze töreni düzenlendi</h2>
+          <p class="summary">Bu, Gadi Eisenkot&#x27;un bu ayın başlarında başbakan olmasından bu yana İsrail&#x27;in Hizbullah&#x27;a yönelik en önemli saldırısı olarak kayıtlara geçti.</p>
+          <div class="details" id="details-16">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(16)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(16)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(16, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-17" data-id="0e15b90572cb7f37" data-cat="dünya" data-search="dünya abd büyükelçisi, askeri faaliyetlerin dikkat çektiği küba rejiminin &quot;sarsıntılı&quot; olduğunu söylüyor bm büyükelçisi mike waltz&#x27;ın açıklamaları, abd&#x27;nin karayip komşusuna karşı askeri harekât düzenlemeyi düşündüğüne dair söylentilerin arttığı bir dönemde geldi. bm büyükelçisi mike waltz&#x27;ın açıklamaları, abd&#x27;nin karayip komşusuna karşı askeri harekât düzenlemeyi düşündüğüne dair söylentilerin arttığı bir dönemde geldi. bbc world">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Dünya</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC World</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-17" type="button" onclick="toggleSave('0e15b90572cb7f37', 17)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('0e15b90572cb7f37')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(17)">ABD Büyükelçisi, askeri faaliyetlerin dikkat çektiği Küba rejiminin &quot;sarsıntılı&quot; olduğunu söylüyor</h2>
+          <p class="summary">BM Büyükelçisi Mike Waltz&#x27;ın açıklamaları, ABD&#x27;nin Karayip komşusuna karşı askeri harekât düzenlemeyi düşündüğüne dair söylentilerin arttığı bir dönemde geldi.</p>
+          <div class="details" id="details-17">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(17)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(17)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(17, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-18" data-id="394be5d106bde9a3" data-cat="dünya" data-search="dünya himalayalar&#x27;daki rekor seviyedeki kar ve yağmur, çığ ve heyelan tehdidini artırıyor bölgede son 48 saat içinde en az 12 kişi hayatını kaybetti ve uzmanlar el niño&#x27;yu daha şiddetli yağışlarla ilişkilendiriyor. bölgede son 48 saat içinde en az 12 kişi hayatını kaybetti ve uzmanlar el niño&#x27;yu daha şiddetli yağışlarla ilişkilendiriyor. bbc world">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Dünya</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC World</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-18" type="button" onclick="toggleSave('394be5d106bde9a3', 18)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('394be5d106bde9a3')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(18)">Himalayalar&#x27;daki rekor seviyedeki kar ve yağmur, çığ ve heyelan tehdidini artırıyor</h2>
+          <p class="summary">Bölgede son 48 saat içinde en az 12 kişi hayatını kaybetti ve uzmanlar El Niño&#x27;yu daha şiddetli yağışlarla ilişkilendiriyor.</p>
+          <div class="details" id="details-18">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(18)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(18)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(18, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-19" data-id="4d74737821f95bcf" data-cat="dünya" data-search="dünya kamerun&#x27;daki bir stadyumda tiakola konserinden önce yaşanan izdihamda 20&#x27;den fazla kişi hayatını kaybetti görgü tanıkları, insanların mekanın girişinde itişmeye başladığını, bunun sonucunda bazılarının düştüğünü ve ezildiğini söylüyor. görgü tanıkları, insanların mekanın girişinde itişmeye başladığını, bunun sonucunda bazılarının düştüğünü ve ezildiğini söylüyor. bbc world">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Dünya</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC World</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-19" type="button" onclick="toggleSave('4d74737821f95bcf', 19)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('4d74737821f95bcf')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(19)">Kamerun&#x27;daki bir stadyumda Tiakola konserinden önce yaşanan izdihamda 20&#x27;den fazla kişi hayatını kaybetti</h2>
+          <p class="summary">Görgü tanıkları, insanların mekanın girişinde itişmeye başladığını, bunun sonucunda bazılarının düştüğünü ve ezildiğini söylüyor.</p>
+          <div class="details" id="details-19">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(19)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(19)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(19, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-20" data-id="1c5cdd841825979c" data-cat="dünya" data-search="dünya netanyahu yanlısı göstericilerin i̇srail polisiyle çatışması sonucu çok sayıda kişi yaralandı yüzlerce göstericinin tel aviv&#x27;in ana otoyolundaki barikatları aşması üzerine çevik kuvvet polisi şok bombaları kullandı. yüzlerce göstericinin tel aviv&#x27;in ana otoyolundaki barikatları aşması üzerine çevik kuvvet polisi şok bombaları kullandı. bbc world">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Dünya</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC World</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-20" type="button" onclick="toggleSave('1c5cdd841825979c', 20)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('1c5cdd841825979c')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(20)">Netanyahu yanlısı göstericilerin İsrail polisiyle çatışması sonucu çok sayıda kişi yaralandı</h2>
+          <p class="summary">Yüzlerce göstericinin Tel Aviv&#x27;in ana otoyolundaki barikatları aşması üzerine çevik kuvvet polisi şok bombaları kullandı.</p>
+          <div class="details" id="details-20">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(20)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(20)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(20, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-21" data-id="1b8d8c622a526348" data-cat="dünya" data-search="dünya tarihi paris bhv mağazası 170 yıl sonra kapanıyor 1856&#x27;da açılan ünlü mağazanın kapanması, yıllardır süren zorlukların ve son dönemdeki başarısız satın alma tekliflerinin ardından geldi. 1856&#x27;da açılan ünlü mağazanın kapanması, yıllardır süren zorlukların ve son dönemdeki başarısız satın alma tekliflerinin ardından geldi. bbc world">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Dünya</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC World</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-21" type="button" onclick="toggleSave('1b8d8c622a526348', 21)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('1b8d8c622a526348')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(21)">Tarihi Paris BHV mağazası 170 yıl sonra kapanıyor</h2>
+          <p class="summary">1856&#x27;da açılan ünlü mağazanın kapanması, yıllardır süren zorlukların ve son dönemdeki başarısız satın alma tekliflerinin ardından geldi.</p>
+          <div class="details" id="details-21">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(21)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(21)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(21, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-22" data-id="8880fb5bb84c608d" data-cat="dünya" data-search="dünya yetkililer, riyad&#x27;da düşürülen husi füzesinin parçalarının iki kadını öldürdüğünü söylüyor ölümler, ekim ayından bu yana i̇ran destekli asi grupla yaşanan çatışmaların suudi başkentinde yol açtığı ilk ölümler. ölümler, ekim ayından bu yana i̇ran destekli asi grupla yaşanan çatışmaların suudi başkentinde yol açtığı ilk ölümler. bbc world">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Dünya</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC World</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-22" type="button" onclick="toggleSave('8880fb5bb84c608d', 22)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('8880fb5bb84c608d')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(22)">Yetkililer, Riyad&#x27;da düşürülen Husi füzesinin parçalarının iki kadını öldürdüğünü söylüyor</h2>
+          <p class="summary">Ölümler, Ekim ayından bu yana İran destekli asi grupla yaşanan çatışmaların Suudi başkentinde yol açtığı ilk ölümler.</p>
+          <div class="details" id="details-22">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(22)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(22)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(22, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-23" data-id="e77ae98fdbb2d726" data-cat="teknoloji" data-search="teknoloji &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-23" type="button" onclick="toggleSave('e77ae98fdbb2d726', 23)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('e77ae98fdbb2d726')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(23)">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</h2>
+          <p class="summary">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</p>
+          <div class="details" id="details-23">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(23)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(23)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(23, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-24" data-id="7d44b8e6ab357e08" data-cat="teknoloji" data-search="teknoloji &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-24" type="button" onclick="toggleSave('7d44b8e6ab357e08', 24)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('7d44b8e6ab357e08')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(24)">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</h2>
+          <p class="summary">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</p>
+          <div class="details" id="details-24">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(24)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(24)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(24, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-25" data-id="2bd33f48ddc642cd" data-cat="teknoloji" data-search="teknoloji &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-25" type="button" onclick="toggleSave('2bd33f48ddc642cd', 25)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('2bd33f48ddc642cd')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(25)">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</h2>
+          <p class="summary">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</p>
+          <div class="details" id="details-25">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(25)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(25)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(25, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-26" data-id="7f0a5fda704fe683" data-cat="teknoloji" data-search="teknoloji &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-26" type="button" onclick="toggleSave('7f0a5fda704fe683', 26)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('7f0a5fda704fe683')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(26)">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</h2>
+          <p class="summary">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</p>
+          <div class="details" id="details-26">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(26)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(26)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(26, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-27" data-id="eac95577297a212c" data-cat="teknoloji" data-search="teknoloji &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-27" type="button" onclick="toggleSave('eac95577297a212c', 27)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('eac95577297a212c')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(27)">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</h2>
+          <p class="summary">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</p>
+          <div class="details" id="details-27">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(27)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(27)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(27, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-28" data-id="4a5b2ead224ad1cd" data-cat="teknoloji" data-search="teknoloji &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-28" type="button" onclick="toggleSave('4a5b2ead224ad1cd', 28)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('4a5b2ead224ad1cd')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(28)">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</h2>
+          <p class="summary">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</p>
+          <div class="details" id="details-28">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(28)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(28)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(28, this)">Detay</button>
+          </div>
+        </article>
+        
+        <article class="card" id="card-29" data-id="450e352a93d2ec32" data-cat="teknoloji" data-search="teknoloji &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content &#x27;auto&#x27; is an invalid source language . example: langpair=en|it using 2 letter iso or rfc3066 like zh-cn. almost all languages supported but some may have no content bbc tech">
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">Teknoloji</span>
+              <span class="read-pill">1 dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              
+              <span class="source">BBC Tech</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-29" type="button" onclick="toggleSave('450e352a93d2ec32', 29)">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('450e352a93d2ec32')">Gizle</button>
+            </div>
+          </div>
+          
+          <h2 class="title" onclick="openInPlayer(29)">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</h2>
+          <p class="summary">&#x27;AUTO&#x27; IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT</p>
+          <div class="details" id="details-29">
+            
+            
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(29)">Kopyala</button>
+              </div>
+              <p></p>
+            </div>
+            <div class="card-footer">
+              <span class="time"></span>
+              <a class="source-link" href="https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(29)">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(29, this)">Detay</button>
+          </div>
+        </article>
+        </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-inner">
+      <button class="nav-item active" id="navFeed" type="button" onclick="setView('all')">
+        <span class="nav-icon">⌂</span>
+        <span>Akış</span>
+      </button>
+      <button class="nav-item" id="navBrief" type="button" onclick="setView('brief')">
+        <span class="nav-icon">☰</span>
+        <span>Günün Özeti</span>
+      </button>
+      <button class="nav-item" id="navSaved" type="button" onclick="setView('saved')">
+        <span class="nav-icon">🔖</span>
+        <span id="savedLabel">Kaydedilen</span>
+      </button>
+      <button class="nav-item" id="navSearch" type="button" onclick="openSearchBar()">
+        <span class="nav-icon">⌕</span>
+        <span>Ara</span>
+      </button>
+      <button class="nav-item" id="navAdd" type="button" onclick="openAddForm()">
+        <span class="nav-icon">+</span>
+        <span>Haber Ekle</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast">Kopyalandı</div>
 
   <script>
-    const STORAGE_KEY = "katalog_akis_deleted_ids_v1";
-    const EMOJI_RE = /[\p{Extended_Pictographic}\p{Emoji_Presentation}\uFE0F]/gu;
-    const cleanText = (v = "") =>
-      String(v)
-        .replace(/<[^>]*>/g, " ")
-        .replace(EMOJI_RE, "")
-        .replace(/\s+/g, " ")
-        .trim();
+    const BASE_NEWS = [{"idx": 0, "id": "50d82d78e26b7c33", "category": "Teknoloji", "source": "BBC Tech", "title": "Yapay zekâ tarafından yok edilmekten korkan Alman seslendirme sanatçıları", "summary": "Yüzlerce dublaj sanatçısı, aylardır kendilerinin yapay zekâyla değiştirilebileceğinden korktukları bir sözleşmeye itiraz ediyor.", "full_text": "Yüzlerce dublaj sanatçısı, aylardır kendilerinin yapay zekâyla değiştirilebileceğinden korktukları bir sözleşmeye itiraz ediyor.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 1, "id": "2c648975365512ae", "category": "Teknoloji", "source": "BBC Tech", "title": "Çin, ABD'nin çip yasası nedeniyle küresel ekonomik kaosa dair uyarıda bulundu", "summary": "Trump, söz konusu yasanın \"büyük olasılıkla geniş çaplı bir ticaret savaşına ve daha kötüsüne yol açacağını\" kabul etti.", "full_text": "Trump, söz konusu yasanın \"büyük olasılıkla geniş çaplı bir ticaret savaşına ve daha kötüsüne yol açacağını\" kabul etti.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 2, "id": "d12e0183967dc997", "category": "Teknoloji", "source": "BBC Tech", "title": "Meta'nın akıllı gözlüklerinin satışına Hollanda'da yasak geldi", "summary": "Meta, kararın ürünlerine ve gizlilik korumalarına ilişkin \"yanlış bir değerlendirmeye\" dayandığını belirterek karara itiraz edeceğini söyledi.", "full_text": "Meta, kararın ürünlerine ve gizlilik korumalarına ilişkin \"yanlış bir değerlendirmeye\" dayandığını belirterek karara itiraz edeceğini söyledi.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 3, "id": "18df6173c7a08ca4", "category": "Teknoloji", "source": "BBC Tech", "title": "Musk'ın SpaceX şirketi, Ukrayna'da dronlarla yapılan savaş nedeniyle uydu hızlarını azalttığını söylüyor", "summary": "Şirket yaptığı açıklamada, Ukrayna'nın \"kapsamlı\" yetkisiz drone faaliyetinde bulunduğunu iddia ederek kararını gerekçelendirdi.", "full_text": "Şirket yaptığı açıklamada, Ukrayna'nın \"kapsamlı\" yetkisiz drone faaliyetinde bulunduğunu iddia ederek kararını gerekçelendirdi.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": ["Savaş"], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 4, "id": "5afc5fbf4a5f9028", "category": "Teknoloji", "source": "BBC Tech", "title": "Rapora göre Anthropic'in dahili yapay zekâ ajanları güvenlik kontrollerini atlatabilir", "summary": "Bağımsız araştırmacılar, bu güvenlik açığının teorik olduğunu ancak harekete geçilmesi hâlinde gelecekteki potansiyel \"felaket\" niteliğindeki yapay zekâ risklerini artırabileceğini söylüyor.", "full_text": "Bağımsız araştırmacılar, bu güvenlik açığının teorik olduğunu ancak harekete geçilmesi hâlinde gelecekteki potansiyel \"felaket\" niteliğindeki yapay zekâ risklerini artırabileceğini söylüyor.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 5, "id": "167e03367c7f8f41", "category": "Teknoloji", "source": "BBC Tech", "title": "ABD'nin yeni çip kontrollerinin uygulanması neden neredeyse imkânsız olacak?", "summary": "Uzmanlar, mevcut yasal boşlukların ve gümrükle ilgili zorlukların ABD'nin Çin'e yönelik çip satışlarını kısıtlama çabalarını baltalayacağı uyarısında bulunuyor.", "full_text": "Uzmanlar, mevcut yasal boşlukların ve gümrükle ilgili zorlukların ABD'nin Çin'e yönelik çip satışlarını kısıtlama çabalarını baltalayacağı uyarısında bulunuyor.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 6, "id": "e2555c54773bc536", "category": "Teknoloji", "source": "BBC Tech", "title": "Televizyon fiyatları neden enflasyonu geride bırakıyor?", "summary": "Çoğu şeyin fiyatı artarken televizyonların fiyat-performans oranı daha iyi hâle geldi. Bunun nedeni nedir?", "full_text": "Çoğu şeyin fiyatı artarken televizyonların fiyat-performans oranı daha iyi hâle geldi. Bunun nedeni nedir?", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 7, "id": "ed032afbb12947fb", "category": "Teknoloji", "source": "BBC Tech", "title": "Oyuncuların oturum açamaması ve oyun oynayamamasıyla sonuçlanan büyük Xbox kesintisi çözüldü", "summary": "Xbox, sorunu araştırdığını ve \"her şeyi mümkün olan en kısa sürede normale döndürmek için çalıştığını\" söyledi.", "full_text": "Xbox, sorunu araştırdığını ve \"her şeyi mümkün olan en kısa sürede normale döndürmek için çalıştığını\" söyledi.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 8, "id": "6ae9981b4d6c79b2", "category": "Bilim", "source": "BBC Science", "title": "ABD'nin kuzeydoğusu bir başka şiddetli kış fırtınasına hazırlanıyor", "summary": "New York, Philadelphia ve Washington da dahil olmak üzere büyük şehirler, bölgeyi etkisi altına alması beklenen güçlü bir kuzeydoğu fırtınası öncesinde sel tehlikesi altında bulunuyor.", "full_text": "New York, Philadelphia ve Washington da dahil olmak üzere büyük şehirler, bölgeyi etkisi altına alması beklenen güçlü bir kuzeydoğu fırtınası öncesinde sel tehlikesi altında bulunuyor.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/c3x22jev7rpqo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 9, "id": "e143b2cda0051afa", "category": "Bilim", "source": "BBC Science", "title": "Bolivya Devlet Başkanı, El Niño'ya bağlı sıcak hava dalgasının 13 kişiyi öldürdüğünü söyledi", "summary": "Başkan Rodrigo Paz, sıcaklıkların 40 dereceye ulaştığı bu ölümlerden \"derin üzüntü\" duyduğunu söyledi.", "full_text": "Başkan Rodrigo Paz, sıcaklıkların 40 dereceye ulaştığı bu ölümlerden \"derin üzüntü\" duyduğunu söyledi.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 10, "id": "ce7072630739787c", "category": "Bilim", "source": "BBC Science", "title": "Dijital ekranları bir kenara bırakmak daha mutlu bir hayat sağlayabilir mi?", "summary": "Birleşik Krallık'ta birçok yetişkin günde dört saatten fazla zamanını internette geçiriyor. Bu zamanı başka bir şey için kullanmalı mıyız?", "full_text": "Birleşik Krallık'ta birçok yetişkin günde dört saatten fazla zamanını internette geçiriyor. Bu zamanı başka bir şey için kullanmalı mıyız?", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cvlyjy0g99jxo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 11, "id": "dceaf8cc861ba243", "category": "Bilim", "source": "BBC Science", "title": "ABD'deki fırtına tatil seyahatlerini aksatmaya devam ediyor", "summary": "ABD'nin kuzeydoğusu Noel'de en ağır darbeyi aldı ve uçuşlardaki gecikmeler ve iptaller cumartesi sabahına kadar devam etti.", "full_text": "ABD'nin kuzeydoğusu Noel'de en ağır darbeyi aldı ve uçuşlardaki gecikmeler ve iptaller cumartesi sabahına kadar devam etti.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 12, "id": "cd7ef15e348fce83", "category": "Bilim", "source": "BBC Science", "title": "Noel Günü'nü Noel Adası'nda 100 milyon yengeçle geçiriyorum.", "summary": "İskoçya'da yaşayan bir bilim insanı, kırmızı yengeçlerin yıllık göçünü incelemek için Noel Günü'nü Noel Adası'nda çalışarak geçiriyor.", "full_text": "İskoçya'da yaşayan bir bilim insanı, kırmızı yengeçlerin yıllık göçünü incelemek için Noel Günü'nü Noel Adası'nda çalışarak geçiriyor.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/videos/cmrlln9283p4o?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 13, "id": "7f8dd5aaa80c5204", "category": "Bilim", "source": "BBC Science", "title": "Noel arifesi fırtınaları ABD'de uçuşlarda kaosa ve sel uyarılarına neden oldu", "summary": "Seyahat aksaklıklarının yanı sıra Connecticut'ın bazı bölgeleri de dâhil olmak üzere ABD ve Kanada'nın kıyı bölgeleri için sel uyarıları yapıldı.", "full_text": "Seyahat aksaklıklarının yanı sıra Connecticut'ın bazı bölgeleri de dâhil olmak üzere ABD ve Kanada'nın kıyı bölgeleri için sel uyarıları yapıldı.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 14, "id": "51a149d87eec93d5", "category": "Bilim", "source": "BBC Science", "title": "Demokratik Kongo Cumhuriyeti'ndeki sellerde Kinşasa'da en az 115 kişi hayatını kaybetti", "summary": "Yetkililer, kurbanlardan bazılarının bu hafta boğularak, bazılarının ise elektrik çarpmasıyla veya binaların çökmesi sonucu hayatını kaybettiğini söylüyor.", "full_text": "Yetkililer, kurbanlardan bazılarının bu hafta boğularak, bazılarının ise elektrik çarpmasıyla veya binaların çökmesi sonucu hayatını kaybettiğini söylüyor.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 15, "id": "9ec6d590d0b59339", "category": "Bilim", "source": "BBC Science", "title": "Noel Arifesi'ndeki uzay yürüyüşü ekibi acil onarım sırasında \"tekrarlayan sorunlarla\" karşılaştı", "summary": "NASA, Uluslararası Uzay İstasyonu'nda (UUİ) arızalı bir pompayı değiştirmek için yapılan uzay yürüyüşünün \"hassas\" bir konektör nedeniyle yarıda kesildiğini açıkladı.", "full_text": "NASA, Uluslararası Uzay İstasyonu'nda (UUİ) arızalı bir pompayı değiştirmek için yapılan uzay yürüyüşünün \"hassas\" bir konektör nedeniyle yarıda kesildiğini açıkladı.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/videos/cm5yyx78dqego?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": ["Acil"], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 16, "id": "40c00744f41fdebd", "category": "Dünya", "source": "BBC World", "title": "İsrail saldırısında öldürülen Hizbullah komutanı için cenaze töreni düzenlendi", "summary": "Bu, Gadi Eisenkot'un bu ayın başlarında başbakan olmasından bu yana İsrail'in Hizbullah'a yönelik en önemli saldırısı olarak kayıtlara geçti.", "full_text": "Bu, Gadi Eisenkot'un bu ayın başlarında başbakan olmasından bu yana İsrail'in Hizbullah'a yönelik en önemli saldırısı olarak kayıtlara geçti.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 17, "id": "0e15b90572cb7f37", "category": "Dünya", "source": "BBC World", "title": "ABD Büyükelçisi, askeri faaliyetlerin dikkat çektiği Küba rejiminin \"sarsıntılı\" olduğunu söylüyor", "summary": "BM Büyükelçisi Mike Waltz'ın açıklamaları, ABD'nin Karayip komşusuna karşı askeri harekât düzenlemeyi düşündüğüne dair söylentilerin arttığı bir dönemde geldi.", "full_text": "BM Büyükelçisi Mike Waltz'ın açıklamaları, ABD'nin Karayip komşusuna karşı askeri harekât düzenlemeyi düşündüğüne dair söylentilerin arttığı bir dönemde geldi.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 18, "id": "394be5d106bde9a3", "category": "Dünya", "source": "BBC World", "title": "Himalayalar'daki rekor seviyedeki kar ve yağmur, çığ ve heyelan tehdidini artırıyor", "summary": "Bölgede son 48 saat içinde en az 12 kişi hayatını kaybetti ve uzmanlar El Niño'yu daha şiddetli yağışlarla ilişkilendiriyor.", "full_text": "Bölgede son 48 saat içinde en az 12 kişi hayatını kaybetti ve uzmanlar El Niño'yu daha şiddetli yağışlarla ilişkilendiriyor.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 19, "id": "4d74737821f95bcf", "category": "Dünya", "source": "BBC World", "title": "Kamerun'daki bir stadyumda Tiakola konserinden önce yaşanan izdihamda 20'den fazla kişi hayatını kaybetti", "summary": "Görgü tanıkları, insanların mekanın girişinde itişmeye başladığını, bunun sonucunda bazılarının düştüğünü ve ezildiğini söylüyor.", "full_text": "Görgü tanıkları, insanların mekanın girişinde itişmeye başladığını, bunun sonucunda bazılarının düştüğünü ve ezildiğini söylüyor.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 20, "id": "1c5cdd841825979c", "category": "Dünya", "source": "BBC World", "title": "Netanyahu yanlısı göstericilerin İsrail polisiyle çatışması sonucu çok sayıda kişi yaralandı", "summary": "Yüzlerce göstericinin Tel Aviv'in ana otoyolundaki barikatları aşması üzerine çevik kuvvet polisi şok bombaları kullandı.", "full_text": "Yüzlerce göstericinin Tel Aviv'in ana otoyolundaki barikatları aşması üzerine çevik kuvvet polisi şok bombaları kullandı.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 21, "id": "1b8d8c622a526348", "category": "Dünya", "source": "BBC World", "title": "Tarihi Paris BHV mağazası 170 yıl sonra kapanıyor", "summary": "1856'da açılan ünlü mağazanın kapanması, yıllardır süren zorlukların ve son dönemdeki başarısız satın alma tekliflerinin ardından geldi.", "full_text": "1856'da açılan ünlü mağazanın kapanması, yıllardır süren zorlukların ve son dönemdeki başarısız satın alma tekliflerinin ardından geldi.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 22, "id": "8880fb5bb84c608d", "category": "Dünya", "source": "BBC World", "title": "Yetkililer, Riyad'da düşürülen Husi füzesinin parçalarının iki kadını öldürdüğünü söylüyor", "summary": "Ölümler, Ekim ayından bu yana İran destekli asi grupla yaşanan çatışmaların Suudi başkentinde yol açtığı ilk ölümler.", "full_text": "Ölümler, Ekim ayından bu yana İran destekli asi grupla yaşanan çatışmaların Suudi başkentinde yol açtığı ilk ölümler.", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 23, "id": "e77ae98fdbb2d726", "category": "Teknoloji", "source": "BBC Tech", "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "full_text": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 24, "id": "7d44b8e6ab357e08", "category": "Teknoloji", "source": "BBC Tech", "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "full_text": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 25, "id": "2bd33f48ddc642cd", "category": "Teknoloji", "source": "BBC Tech", "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "full_text": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 26, "id": "7f0a5fda704fe683", "category": "Teknoloji", "source": "BBC Tech", "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "full_text": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 27, "id": "eac95577297a212c", "category": "Teknoloji", "source": "BBC Tech", "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "full_text": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 28, "id": "4a5b2ead224ad1cd", "category": "Teknoloji", "source": "BBC Tech", "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "full_text": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}, {"idx": 29, "id": "450e352a93d2ec32", "category": "Teknoloji", "source": "BBC Tech", "title": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "summary": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "full_text": "'AUTO' IS AN INVALID SOURCE LANGUAGE . EXAMPLE: LANGPAIR=EN|IT USING 2 LETTER ISO OR RFC3066 LIKE ZH-CN. ALMOST ALL LANGUAGES SUPPORTED BUT SOME MAY HAVE NO CONTENT", "bullets": [], "tweet": "", "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss", "time": "", "read_minutes": 1, "alerts": [], "image_url": "", "video_type": "", "video_url": "", "has_video": false}];
+    const ADMIN_PIN = "2014";
+    const JSONBIN_ID = "6b3143d920bef432c7483557";
+    const JSONBIN_KEY = "$2a$10$drKckiueEQPoxRyg2c635uo3wI6vXRTqSrOpyqFETJdLI4yWIeFIG";
+    const JSONBIN_HEADER = "X-Access-Key";
+    const READ_KEY = "ka_read_ids_v1";
+    const SAVED_KEY = "ka_saved_ids_v1";
+    const HIDDEN_KEY = "ka_hidden_ids_v1";
+    const ADMIN_DEVICE_KEY = "ka_owner_device_v1";
+    const ADMIN_ACTIVE_KEY = "ka_admin_active_v1";
+    const LOCAL_NEWS_KEY = "ka_local_news_v1";
 
-    let items = [];
-    let activeCat = "Tümü";
-    let manageMode = true;
-    let activeModalId = null;
+    let NEWS_DATA = [];
+    let CLOUD_NEWS = [];
+    let activeCat = "all";
+    let viewMode = "all";
+    let activeIdx = null;
+    let fontScale = 1.0;
+    let lastScrollY = window.scrollY;
+    let brandTapCount = 0;
+    let brandTapTimer = null;
 
-    const feedEl = document.getElementById("feed");
-    const navEl = document.getElementById("categoryNav");
-    const searchEl = document.getElementById("searchInput");
-    const countEl = document.getElementById("countLabel");
-    const restoreBtn = document.getElementById("restoreBtn");
-    const manageBtn = document.getElementById("manageBtn");
-    const backdropEl = document.getElementById("modalBackdrop");
+    function loadSet(key) {
+      try { return new Set(JSON.parse(localStorage.getItem(key) || "[]")); }
+      catch { return new Set(); }
+    }
+    function saveSet(key, set) {
+      try { localStorage.setItem(key, JSON.stringify([...set])); } catch {}
+    }
+    function loadLocalNews() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_NEWS_KEY) || "[]"); }
+      catch { return []; }
+    }
+    function saveLocalNews(arr) {
+      try { localStorage.setItem(LOCAL_NEWS_KEY, JSON.stringify(arr)); } catch {}
+    }
 
-    const getDeletedSet = () => {
+    let readIds = loadSet(READ_KEY);
+    let savedIds = loadSet(SAVED_KEY);
+    let hiddenIds = loadSet(HIDDEN_KEY);
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+    }
+
+    function hasCloudBox() {
+      return Boolean(JSONBIN_ID && JSONBIN_KEY);
+    }
+
+    function normalizeCloudRecord(rec) {
+      if (Array.isArray(rec)) return rec;
+      if (rec && Array.isArray(rec.haberler)) return rec.haberler;
+      return [];
+    }
+
+    async function fetchCloudNews() {
+      if (!hasCloudBox()) return [];
       try {
-        return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_ID}/latest`, {
+          headers: { [JSONBIN_HEADER]: JSONBIN_KEY }
+        });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return normalizeCloudRecord(data && data.record);
       } catch {
-        return new Set();
+        return [];
       }
-    };
-
-    const saveDeletedSet = (set) => {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
-      updateRestoreLabel(set.size);
-    };
-
-    const updateRestoreLabel = (n) => {
-      restoreBtn.textContent = `Gizlenenleri Geri Al (${n})`;
-    };
-
-    function deleteItem(id) {
-      const set = getDeletedSet();
-      set.add(String(id));
-      saveDeletedSet(set);
-      if (activeModalId === String(id)) backdropEl.classList.remove("open");
-      renderNav();
-      renderFeed();
     }
 
-    function normalizeItem(raw, idx) {
-      const title = cleanText(raw.title || raw.baslik || "Başlıksız");
-      const url = raw.url || raw.link || "";
-      const id = String(raw.id ?? (url || `${title}-${idx}`));
-      return {
-        id,
-        title,
-        summary: cleanText(raw.summary || raw.ozet || raw.description || ""),
-        body: cleanText(raw.content || raw.icerik || raw.summary || raw.ozet || ""),
-        category: cleanText(raw.category || raw.kategori || "Genel") || "Genel",
-        source: cleanText(raw.source || raw.kaynak || "Akış"),
-        date: cleanText(raw.date || raw.published || raw.tarih || ""),
-        url: url || "#"
-      };
-    }
-
-    function visibleItems() {
-      const deleted = getDeletedSet();
-      return items.filter(i => !deleted.has(i.id));
-    }
-
-    function renderNav() {
-      const vis = visibleItems();
-      const cats = ["Tümü", ...new Set(vis.map(i => i.category))];
-      if (!cats.includes(activeCat)) activeCat = "Tümü";
-      navEl.innerHTML = "";
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "nav-btn" + (cat === activeCat ? " active" : "");
-        btn.textContent = cat;
-        btn.onclick = () => {
-          activeCat = cat;
-          renderNav();
-          renderFeed();
-        };
-        navEl.appendChild(btn);
-      });
-    }
-
-    function openModal(item) {
-      activeModalId = item.id;
-      document.getElementById("modalMeta").textContent =
-        [item.source, item.category, item.date].filter(Boolean).join(" • ");
-      document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalBody").textContent = item.body || item.summary || "Detay metni yok.";
-      const link = document.getElementById("modalLink");
-      link.href = item.url || "#";
-      link.style.display = item.url && item.url !== "#" ? "inline-block" : "none";
-      backdropEl.classList.add("open");
-    }
-
-    function renderFeed() {
-      const q = cleanText(searchEl.value).toLowerCase();
-      const filtered = visibleItems().filter(item => {
-        const catOk = activeCat === "Tümü" || item.category === activeCat;
-        const hay = `${item.title} ${item.summary} ${item.source}`.toLowerCase();
-        return catOk && (!q || hay.includes(q));
-      });
-
-      countEl.textContent = `${filtered.length} kayıt`;
-      if (!filtered.length) {
-        feedEl.innerHTML = `<div class="empty">Gösterilecek haber yok.</div>`;
-        return;
-      }
-
-      feedEl.innerHTML = "";
-      filtered.forEach(item => {
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="card-top">
-            <span>${item.source} • ${item.category}</span>
-            <span>${item.date}</span>
-          </div>
-          <h2>${item.title}</h2>
-          <p>${item.summary}</p>
-          ${manageMode ? `<div class="card-actions"><button class="btn danger del-btn" type="button">Sil</button></div>` : ""}
-        `;
-        card.onclick = () => openModal(item);
-        const delBtn = card.querySelector(".del-btn");
-        if (delBtn) {
-          delBtn.onclick = (e) => {
-            e.stopPropagation();
-            deleteItem(item.id);
-          };
+    async function pushCloudNews(list) {
+      if (!hasCloudBox()) return false;
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${JSONBIN_ID}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            [JSONBIN_HEADER]: JSONBIN_KEY
+          },
+          body: JSON.stringify(list.slice(0, 100))
+        });
+        if (!res.ok) {
+          const txt = await res.text().catch(() => "");
+          showToast(`Kutu ${res.status}: ${txt.slice(0, 45) || "reddedildi"}`);
+          return false;
         }
-        feedEl.appendChild(card);
-      });
+        return true;
+      } catch (err) {
+        showToast("Kutu baglanti hatasi");
+        return false;
+      }
     }
 
-    manageBtn.onclick = () => {
-      manageMode = !manageMode;
-      manageBtn.classList.toggle("active", manageMode);
-      manageBtn.textContent = manageMode ? "Silme Açık" : "Silme Kapalı";
-      renderFeed();
-    };
+    function renderExtraCards() {
+      const localArr = loadLocalNews();
+      const feed = document.getElementById("feed");
+      feed.querySelectorAll(".card.local-added").forEach(el => el.remove());
 
-    restoreBtn.onclick = () => {
-      localStorage.removeItem(STORAGE_KEY);
-      updateRestoreLabel(0);
-      renderNav();
-      renderFeed();
-    };
-
-    document.getElementById("modalDeleteBtn").onclick = () => {
-      if (activeModalId) deleteItem(activeModalId);
-    };
-    document.getElementById("closeModal").onclick = () => backdropEl.classList.remove("open");
-    backdropEl.onclick = e => {
-      if (e.target === backdropEl) backdropEl.classList.remove("open");
-    };
-    searchEl.oninput = renderFeed;
-
-    updateRestoreLabel(getDeletedSet().size);
-
-    fetch("./haberler.json", { cache: "no-store" })
-      .then(r => r.json())
-      .then(data => {
-        const arr = Array.isArray(data) ? data : (data.items || data.haberler || []);
-        items = arr.map(normalizeItem);
-        renderNav();
-        renderFeed();
-      })
-      .catch(() => {
-        countEl.textContent = "Hata";
-        feedEl.innerHTML = `<div class="empty">haberler.json okunamadı.</div>`;
+      const seen = new Set();
+      const extra = [];
+      [...CLOUD_NEWS, ...localArr].forEach(rec => {
+        const key = rec.hash || rec.title;
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        extra.push(rec);
       });
+
+      const mappedExtra = extra.map((rec, i) => ({
+        ...rec,
+        idx: i,
+        id: rec.hash || ("local_" + i)
+      }));
+      const mappedBase = BASE_NEWS.map((rec, i) => ({
+        ...rec,
+        idx: extra.length + i
+      }));
+      NEWS_DATA = [...mappedExtra, ...mappedBase];
+
+      const frag = document.createDocumentFragment();
+      mappedExtra.forEach(item => {
+        const bullets = Array.isArray(item.bullets) ? item.bullets.filter(Boolean) : [];
+        const bulletsHtml = bullets.length
+          ? `<ul class="bullets">${bullets.map(b => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+          : "";
+        const fullText = item.full_text || item.summary || "";
+        const fullHtml = fullText && fullText !== item.summary ? `<div class="full-body">${escapeHtml(fullText)}</div>` : "";
+        const mediaHtml = item.image_url
+          ? `<div class="media-box" onclick="openInPlayer(${item.idx})"><img src="${escapeHtml(item.image_url)}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'"><div class="media-overlay"><span>Oynatıcıda Aç</span></div></div>`
+          : "";
+        const art = document.createElement("article");
+        art.className = "card local-added";
+        art.id = "card-" + item.idx;
+        art.dataset.id = item.id;
+        art.dataset.cat = String(item.category || "gündem").toLowerCase();
+        art.dataset.search = (item.category + " " + item.title + " " + item.summary + " " + fullText + " " + item.source).toLowerCase();
+        art.innerHTML = `
+          <div class="meta">
+            <div class="meta-left">
+              <span class="cat-badge">${escapeHtml(item.category)}</span>
+              <span class="read-pill">${item.read_minutes || 1} dk okuma</span>
+              <span class="read-mark">Okundu</span>
+              <span class="source">${escapeHtml(item.source || "Özel")}</span>
+            </div>
+            <div class="meta-actions">
+              <button class="save-btn" id="save-${item.idx}" type="button" onclick="toggleSave('${escapeHtml(item.id)}', ${item.idx})">Kaydet</button>
+              <button class="hide-btn" type="button" onclick="hideCard('${escapeHtml(item.id)}')">Gizle</button>
+            </div>
+          </div>
+          ${mediaHtml}
+          <h2 class="title" onclick="openInPlayer(${item.idx})">${escapeHtml(item.title)}</h2>
+          <p class="summary">${escapeHtml(item.summary)}</p>
+          <div class="details" id="details-${item.idx}">
+            ${fullHtml}
+            ${bulletsHtml}
+            <div class="admin-only x-box">
+              <div class="x-head">
+                <span class="x-label">Admin • X Taslağı</span>
+                <button class="mini-copy" type="button" onclick="copyTweet(${item.idx})">Kopyala</button>
+              </div>
+              <p>${escapeHtml(item.tweet || "")}</p>
+            </div>
+            <div class="card-footer">
+              <span class="time">${escapeHtml(item.time || "Şimdi")}</span>
+              <a class="source-link" href="${escapeHtml(item.url || "#")}" target="_blank" rel="noopener noreferrer">Kaynağa git →</a>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="play-btn" type="button" onclick="openInPlayer(${item.idx})">Oynatıcıda Oku</button>
+            <button class="more-btn" type="button" onclick="toggleDetails(${item.idx}, this)">Detay</button>
+          </div>
+        `;
+        frag.appendChild(art);
+      });
+      feed.prepend(frag);
+    }
+
+    async function addLocalNews() {
+      const title = (document.getElementById("nTitle").value || "").trim();
+      const summary = (document.getElementById("nSummary").value || "").trim();
+      const full_text = (document.getElementById("nFull").value || "").trim() || summary;
+      if (!title || !summary) { showToast("Başlık ve özet yaz"); return; }
+      const category = document.getElementById("nCat").value || "Gündem";
+      const source = (document.getElementById("nSource").value || "").trim() || "Özel Not";
+      const bullets = (document.getElementById("nBullets").value || "")
+        .split("\n").map(s => s.trim()).filter(Boolean);
+      const tweet = (document.getElementById("nTweet").value || "").trim() || (title + " - " + summary.slice(0, 140));
+      const url = (document.getElementById("nUrl").value || "").trim() || "#";
+      const image_url = (document.getElementById("nImg").value || "").trim();
+
+      const wordCount = (title + " " + full_text + " " + bullets.join(" ")).split(/\s+/).filter(Boolean).length;
+      const read_minutes = Math.max(1, Math.round(wordCount / 190));
+
+      const rec = {
+        hash: "local_" + Date.now(),
+        category,
+        source,
+        title,
+        summary,
+        full_text,
+        bullets,
+        tweet,
+        url,
+        time: "Şimdi",
+        read_minutes,
+        alerts: [],
+        image_url,
+        video_type: "",
+        video_url: "",
+        has_video: false
+      };
+
+      const localArr = loadLocalNews();
+      localArr.unshift(rec);
+      saveLocalNews(localArr);
+
+      let sent = false;
+      if (hasCloudBox()) {
+        const currentCloud = await fetchCloudNews();
+        currentCloud.unshift(rec);
+        sent = await pushCloudNews(currentCloud);
+        if (sent) CLOUD_NEWS = currentCloud;
+      }
+
+      ["nTitle", "nSummary", "nFull", "nBullets", "nTweet", "nSource", "nUrl", "nImg"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      renderExtraCards();
+      syncReadAndSavedUI();
+      closeAddForm();
+      if (sent) showToast("Yayına gönderildi");
+      else if (!hasCloudBox()) showToast("Telefona eklendi (kutu hatası)");
+    }
+
+    function downloadCustomJson() {
+      const arr = loadLocalNews().map(item => ({
+        hash: item.hash,
+        source: item.source,
+        url: item.url || "#",
+        original_title: item.title,
+        fetched_at: new Date().toISOString(),
+        media: { image_url: item.image_url || "", video_type: "", video_url: "" },
+        analysis: {
+          kategori: item.category,
+          ozgun_baslik: item.title,
+          kisa_ozet: item.summary,
+          tam_metin: item.full_text || item.summary,
+          onemli_maddeler: item.bullets || [],
+          x_paylasimi: item.tweet || ""
+        }
+      }));
+      const blob = new Blob([JSON.stringify(arr, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ozel_haberler.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("ozel_haberler.json indirildi");
+    }
+
+    function openAddForm() {
+      document.getElementById("addSection").classList.add("open");
+      document.getElementById("navAdd").classList.add("active");
+      document.getElementById("addSection").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("nTitle").focus(), 300);
+    }
+
+    function closeAddForm() {
+      document.getElementById("addSection").classList.remove("open");
+      document.getElementById("navAdd").classList.remove("active");
+    }
+
+    function setAdminState(active, persistDevice = true) {
+      if (persistDevice) {
+        try { localStorage.setItem(ADMIN_DEVICE_KEY, "1"); } catch {}
+      }
+      try { localStorage.setItem(ADMIN_ACTIVE_KEY, active ? "1" : "0"); } catch {}
+      document.body.classList.add("owner-device");
+      document.body.classList.toggle("is-admin", active);
+      document.getElementById("adminBtn").classList.toggle("active", active);
+      document.getElementById("adminBtn").textContent = active ? "Admin Açık" : "Admin";
+      if (!active) closeAddForm();
+    }
+
+    function initAdminSession() {
+      let isOwner = false, isActive = false;
+      try {
+        isOwner = localStorage.getItem(ADMIN_DEVICE_KEY) === "1";
+        isActive = localStorage.getItem(ADMIN_ACTIVE_KEY) === "1";
+      } catch {}
+      if (isOwner) {
+        document.body.classList.add("owner-device");
+        if (isActive) {
+          document.body.classList.add("is-admin");
+          document.getElementById("adminBtn").classList.add("active");
+          document.getElementById("adminBtn").textContent = "Admin Açık";
+        }
+      }
+    }
+
+    function handleBrandTap() {
+      brandTapCount += 1;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 1200);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        if (localStorage.getItem(ADMIN_DEVICE_KEY) === "1") {
+          setAdminState(true, true);
+          showToast("Admin modu açıldı");
+          return;
+        }
+        const pin = prompt("Admin PIN:");
+        if (pin === ADMIN_PIN) {
+          setAdminState(true, true);
+          showToast("Bu cihaz admin olarak kaydedildi");
+        } else if (pin !== null) {
+          showToast("PIN hatalı");
+        }
+      }
+    }
+
+    function toggleAdmin() {
+      const active = !document.body.classList.contains("is-admin");
+      setAdminState(active, true);
+      showToast(active ? "Admin modu açıldı" : "Admin kapatıldı");
+    }
+
+    function syncReadAndSavedUI() {
+      NEWS_DATA.forEach(item => {
+        const card = document.getElementById("card-" + item.idx);
+        const btn = document.getElementById("save-" + item.idx);
+        if (card) {
+          card.classList.toggle("is-read", readIds.has(item.id));
+          card.classList.toggle("is-hidden", hiddenIds.has(item.id));
+        }
+        if (btn) {
+          const isSaved = savedIds.has(item.id);
+          btn.classList.toggle("saved", isSaved);
+          btn.textContent = isSaved ? "Kaydedildi" : "Kaydet";
+        }
+      });
+      document.getElementById("savedLabel").textContent = "Kaydedilen (" + savedIds.size + ")";
+      const undoBtn = document.getElementById("undoHideBtn");
+      if (undoBtn) {
+        undoBtn.textContent = "Gizlenenleri Geri Al (" + hiddenIds.size + ")";
+        undoBtn.classList.toggle("active", hiddenIds.size > 0);
+      }
+    }
+
+    function hideCard(id) {
+      if (!id) return;
+      hiddenIds.add(id);
+      saveSet(HIDDEN_KEY, hiddenIds);
+      syncReadAndSavedUI();
+      applyFilters();
+      showToast("Haber gizlendi");
+    }
+
+    function undoHiddenCards() {
+      if (!hiddenIds.size) { showToast("Gizlenen haber yok"); return; }
+      hiddenIds.clear();
+      saveSet(HIDDEN_KEY, hiddenIds);
+      syncReadAndSavedUI();
+      applyFilters();
+      showToast("Gizlenen haberler geri alındı");
+    }
+
+    function markRead(id) { if (!id) return; readIds.add(id); saveSet(READ_KEY, readIds); syncReadAndSavedUI(); }
+    function toggleSave(id) {
+      if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+      saveSet(SAVED_KEY, savedIds); syncReadAndSavedUI();
+      showToast(savedIds.has(id) ? "Kaydedilenlere eklendi" : "Kaydedilenlerden çıkarıldı");
+      if (viewMode === "saved") applyFilters();
+    }
+    function stepFont(d) { fontScale = Math.min(1.24, Math.max(0.9, +(fontScale + d).toFixed(2))); document.documentElement.style.setProperty("--font-scale", fontScale); }
+    function getVisibleIndices() {
+      const q = (document.getElementById("search").value || "").trim().toLowerCase();
+      return NEWS_DATA.filter(item => {
+        const c = document.getElementById("card-" + item.idx);
+        if (!c || hiddenIds.has(item.id)) return false;
+        return (viewMode !== "saved" || savedIds.has(item.id)) && (activeCat === "all" || c.dataset.cat === activeCat) && (!q || (c.dataset.search || "").includes(q));
+      }).map(item => item.idx);
+    }
+    function updateNavArrows() {
+      const prevBtn = document.getElementById("prevBtn"), nextBtn = document.getElementById("nextBtn");
+      if (!prevBtn || !nextBtn || activeIdx === null) return;
+      const list = getVisibleIndices(), pos = list.indexOf(activeIdx);
+      prevBtn.disabled = pos <= 0; nextBtn.disabled = pos === -1 || pos >= list.length - 1;
+    }
+    function stepPlayer(d) { if (activeIdx === null) return; const list = getVisibleIndices(), pos = list.indexOf(activeIdx); if (pos !== -1 && list[pos + d] !== undefined) openInPlayer(list[pos + d]); }
+    function syncHiddenCard() { document.querySelectorAll(".card").forEach(c => c.classList.remove("playing-hidden")); if (activeIdx !== null) { const c = document.getElementById("card-" + activeIdx); if (c) c.classList.add("playing-hidden"); } }
+
+    function openInPlayer(idx) {
+      const item = NEWS_DATA[idx]; if (!item) return;
+      if (viewMode === "brief") setView("all", false);
+      activeIdx = idx; markRead(item.id); syncHiddenCard();
+      const dock = document.getElementById("dockPlayer"), stage = document.getElementById("dockStage");
+      if (item.video_type === "mp4" && item.video_url) stage.innerHTML = `<video src="${item.video_url}" poster="${item.image_url || ""}" controls autoplay playsinline></video>`;
+      else if (item.video_type === "embed" && item.video_url) { const sep = item.video_url.includes("?") ? "&" : "?"; stage.innerHTML = `<iframe src="${item.video_url}${sep}autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>`; }
+      else if (item.image_url) stage.innerHTML = `<img src="${item.image_url}" alt="">`;
+      else stage.innerHTML = `<div style="display:flex;height:100%;align-items:center;justify-content:center;color:#94a3b8;padding:16px;text-align:center;">Bu haberde gömülü video yok; detay aşağıda.</div>`;
+      document.getElementById("dockCat").textContent = item.category + " • " + item.source + " • " + item.read_minutes + " dk okuma";
+      document.getElementById("dockTitle").textContent = item.title;
+      document.getElementById("dockSummary").textContent = item.summary;
+      const fullEl = document.getElementById("dockFull");
+      const fullText = item.full_text || "";
+      if (fullText && fullText !== item.summary) { fullEl.textContent = fullText; fullEl.style.display = "block"; }
+      else { fullEl.style.display = "none"; }
+      document.getElementById("dockTweet").textContent = item.tweet || "";
+      document.getElementById("dockTime").textContent = item.time || "";
+      document.getElementById("dockLink").href = item.url || "#";
+      document.getElementById("dockBullets").innerHTML = (item.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join("");
+      updateNavArrows(); dock.classList.add("open");
+      document.getElementById("topbar").classList.remove("hidden-scroll");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closePlayer() { activeIdx = null; syncHiddenCard(); document.getElementById("dockStage").innerHTML = ""; document.getElementById("dockPlayer").classList.remove("open"); }
+    function selectCategory(btn) { activeCat = btn.dataset.cat || "all"; document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); btn.classList.add("active"); applyFilters(); }
+    function setView(mode, scroll = true) {
+      viewMode = mode; document.body.classList.toggle("brief-only", mode === "brief");
+      document.getElementById("navFeed").classList.toggle("active", mode === "all");
+      document.getElementById("navBrief").classList.toggle("active", mode === "brief");
+      document.getElementById("navSaved").classList.toggle("active", mode === "saved");
+      applyFilters(); if (scroll) { document.getElementById("topbar").classList.remove("hidden-scroll"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    }
+    function openSearchBar() { if (viewMode === "brief") setView("all", false); const w = document.getElementById("searchWrap"); document.getElementById("topbar").classList.remove("hidden-scroll"); w.classList.add("open"); document.getElementById("search").focus(); }
+    function toggleDetails(idx, btn) { const item = NEWS_DATA[idx]; if (item) markRead(item.id); const el = document.getElementById("details-" + idx); if (!el) return; const open = el.classList.toggle("open"); if (btn) btn.textContent = open ? "Kapat" : "Detay"; }
+    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2600); }
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-9999px";
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false; try { ok = document.execCommand("copy"); } catch { ok = false; }
+      document.body.removeChild(ta); return ok;
+    }
+    function copyTweet(idx) {
+      const item = NEWS_DATA[idx], text = item ? (item.tweet || "") : "";
+      if (!text) { showToast("Kopyalanacak X taslağı yok"); return; }
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("X taslağı kopyalandı")).catch(() => { if (fallbackCopy(text)) showToast("X taslağı kopyalandı"); else prompt("X taslağını kopyala:", text); });
+      } else { if (fallbackCopy(text)) showToast("X taslağı kopyalandı"); else prompt("X taslağını kopyala:", text); }
+    }
+    function applyFilters() {
+      const q = (document.getElementById("search").value || "").trim().toLowerCase();
+      document.querySelectorAll(".card").forEach(card => {
+        const id = card.dataset.id;
+        const ok = !hiddenIds.has(id) && (viewMode !== "saved" || savedIds.has(id)) && (activeCat === "all" || card.dataset.cat === activeCat) && (!q || (card.dataset.search || "").includes(q));
+        card.style.display = ok ? "" : "none";
+      });
+      syncHiddenCard(); updateNavArrows();
+    }
+    window.addEventListener("scroll", () => { const y = window.scrollY, bar = document.getElementById("topbar"); if (y > 110 && y > lastScrollY + 8) bar.classList.add("hidden-scroll"); else if (y < lastScrollY - 8 || y < 60) bar.classList.remove("hidden-scroll"); lastScrollY = y; }, { passive: true });
+
+    (async function boot() {
+      renderExtraCards();
+      initAdminSession();
+      syncReadAndSavedUI();
+      if (hasCloudBox()) {
+        CLOUD_NEWS = await fetchCloudNews();
+        renderExtraCards();
+        syncReadAndSavedUI();
+      }
+    })();
   </script>
 </body>
 </html>
